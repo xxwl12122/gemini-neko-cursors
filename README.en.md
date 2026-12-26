@@ -127,3 +127,19 @@ In compliance with the reference sheet license, this repository (all `.cur` / `.
 - **ShareAlike** — distribute derivatives under the same CC BY-NC-SA 4.0 license.
 
 All rights to the original character design remain with the original creator(s). If any rights holder has concerns, please open an [Issue](https://github.com/xxwl12122/gemini-neko-cursors/issues) and we will promptly update or remove the content.
+
+<!-- AI-CHAN-COLLECTION-START -->
+---
+
+## 🌟 AI-Chan Cursor Collection
+
+> Every pack in the series includes **all 17 Windows 11/10 cursor states**, **2 themes × 3 sizes (108 verified 4K `.cur`/`.ani` files)**, a **Live Playground**, and **CC BY-NC-SA 4.0** licensing.
+
+| Character & Motif | Dual Themes | Repository | Live Playground | Download |
+| :--- | :--- | :---: | :---: | :---: |
+| **🐱 Gemini-chan · Starlight Catgirl** ⭐ Current Repo | Starlight Navy / Sakura Pink | [GitHub](https://github.com/xxwl12122/gemini-neko-cursors) | [Try Online](https://xxwl12122.github.io/gemini-neko-cursors/) | [Latest ZIP](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) |
+| 🐳 DeepSeek-chan · Whale Maid | Deep Ocean / Seafoam Pearl | [GitHub](https://github.com/xxwl12122/deepseek-whale-cursors) | [Try Online](https://xxwl12122.github.io/deepseek-whale-cursors/) | [Latest ZIP](https://github.com/xxwl12122/deepseek-whale-cursors/releases/latest) |
+| 🦇 Grok-chan · Gothic Vampire | Gothic Gold / Crimson Moon | [GitHub](https://github.com/xxwl12122/grok-xai-cursors) | [Try Online](https://xxwl12122.github.io/grok-xai-cursors/) | [Latest ZIP](https://github.com/xxwl12122/grok-xai-cursors/releases/latest) |
+| 🐉 GPT-chan · White Dragon | Sacred Pearl / Royal Amethyst | [GitHub](https://github.com/xxwl12122/gpt-dragon-cursors) | [Try Online](https://xxwl12122.github.io/gpt-dragon-cursors/) | [Latest ZIP](https://github.com/xxwl12122/gpt-dragon-cursors/releases/latest) |
+| 🌼 Claude-chan · Amber Chrysanthemum | Amber / Cream Parchment | [GitHub](https://github.com/xxwl12122/claude-sunburst-cursors) | [Try Online](https://xxwl12122.github.io/claude-sunburst-cursors/) | [Latest ZIP](https://github.com/xxwl12122/claude-sunburst-cursors/releases/latest) |
+<!-- AI-CHAN-COLLECTION-END -->
