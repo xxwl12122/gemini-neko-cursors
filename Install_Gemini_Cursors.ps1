@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 # 如果未传入参数且未禁止交互，显示中文选择菜单
 if (-not $Size -and -not $NoPrompt) {
     Write-Host ""
-    Write-Host "=== Gemini Neko Cursors v1.1.1 安装向导 ===" -ForegroundColor Cyan
+    Write-Host "=== Gemini Neko Cursors v1.1.2 安装向导 ===" -ForegroundColor Cyan
     Write-Host "请选择指针尺寸预设：" -ForegroundColor Yellow
     Write-Host "  [1] 迷你 (Mini / 0.68 比例，精致小巧)"
     Write-Host "  [2] 标准 (Standard / 0.78 比例，推荐，贴近原生)"
@@ -51,7 +51,7 @@ if (-not (Test-Path $SourceDir)) {
     $SourceDir = Join-Path $PSScriptRoot "cursors"
 }
 if (-not (Test-Path $SourceDir)) {
-    throw "找不到指针目录：$SourceDir"
+    throw "找不到指针目录：$SourceDir`n提示：请先将压缩包完整解压到普通文件夹后再双击 Install.bat！"
 }
 
 $InstallDir = Join-Path $env:LOCALAPPDATA "GeminiChanCursors"

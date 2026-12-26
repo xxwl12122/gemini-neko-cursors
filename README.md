@@ -68,11 +68,13 @@
 
 ### 方式一：双击安装（最推荐，小白友好）
 
-1. 前往 [**Releases**](../../releases) 下载最新的 `Gemini-Neko-Cursors-v1.1.1.zip` 并解压（Release 页面同时提供 `SHA256SUMS.txt` 校验值）。
+1. 前往 [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) 下载最新的 `Gemini-Neko-Cursors-v1.1.2.zip` 并**完整解压**到一个普通文件夹（Release 页面同时提供 `SHA256SUMS.txt` 校验值）。
 2. 双击运行 **`Install.bat`**，按提示选择：
    - 尺寸预设：`[1] 迷你 0.68` / `[2] 标准 0.78（推荐）` / `[3] 萌系大号 0.95`
    - 主指针样式：`[1] 动静结合（推荐）` / `[2] 全动态呼吸主指针（彩蛋版）`
 3. 安装完成后**即时生效**，无需重启电脑，也无需管理员权限。
+
+> 🔒 **安全提示**：首次双击网上下载的 `.bat` 可能会弹出 Windows SmartScreen 拦截，点击「**更多信息 → 仍要运行**」即可。所有脚本均完全开源透明，Release 附带 `SHA256SUMS.txt` 供校验。
 
 ### 方式二：PowerShell 命令行安装
 
@@ -91,16 +93,19 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 1. 右键点击 [`Install.inf`](./Install.inf) → 选择「**安装**」（需要管理员权限写入 `C:\Windows\Cursors\GeminiChan`）。
 2. 打开 `控制面板 → 鼠标 → 指针`，选择方案 **`Gemini Neko Cursors`** 并点击「应用」。
 
-### ↩️ 一键恢复原有方案 / 系统默认
+### ↩️ 一键恢复原有方案 / 完全卸载
 
-双击运行 **`Restore_Default.bat`**（若检测到自动备份，默认优先还原你安装前的原指针方案；也可选择重置为 Windows 默认），或在 PowerShell 执行：
+双击运行 **`Restore_Default.bat`**（若检测到自动备份，默认优先还原你安装前的原指针方案；也可选择重置为 Windows 默认或**完全卸载并删除本地指针文件**），或在 PowerShell 执行：
 
 ```powershell
 # 恢复安装前的原指针方案（有备份时）
 .\Restore_Default_Cursors.ps1
 
-# 或强制重置为 Windows 默认指针
+# 强制重置为 Windows 默认指针
 .\Restore_Default_Cursors.ps1 -ForceWindowsDefault -NoPrompt
+
+# 完全卸载（恢复原方案 + 删除本地文件与注册表方案记录）
+.\Restore_Default_Cursors.ps1 -CleanUninstall -NoPrompt
 ```
 
 > 💡 **小贴士**：微软中文版 Windows 10/11 的「鼠标属性」面板存在一个已知的显示槽位错位 Bug（「位置选择」与「个人选择」两行的图标预览可能互换显示），本套装严格遵循 Windows 注册表标准顺序（第 16 项 `Pin`、第 17 项 `Person`）。

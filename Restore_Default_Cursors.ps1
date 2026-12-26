@@ -1,15 +1,21 @@
-﻿# Gemini Neko Cursors 一键恢复脚本 (Windows 11 / 10)
-# 若存在安装前自动备份的原方案，默认优先还原原方案；也可指定 -ForceWindowsDefault 重置为系统默认。
+﻿# Gemini Neko Cursors 一键恢复 / 彻底卸载脚本 (Windows 11 / 10)
+# 若存在安装前自动备份的原方案，默认优先还原原方案；
+#   -ForceWindowsDefault  强制重置为 Windows 系统默认指针
+#   -CleanUninstall       恢复后同时删除本地指针文件与注册表方案记录
 
 param(
     [switch]$ForceWindowsDefault,
+    [switch]$CleanUninstall,
     [switch]$NoPrompt
 )
 
 $ErrorActionPreference = "Stop"
 
 $CursorKey = "HKCU:\Control Panel\Cursors"
-$BackupPath = Join-Path $env:LOCALAPPDATA "GeminiChanCursors\backup_previous_cursors.json"
+$SchemesKey = "HKCU:\Control Panel\Cursors\Schemes"
+$InstallDir = Join-Path $env:LOCALAPPDATA "GeminiChanCursors"
+$BackupPath = Join-Path $InstallDir "backup_previous_cursors.json"
+$OwnSchemes = @("Gemini Neko Cursors", "Gemini-chan (四角星猫耳)", "Gemini-chan (Star Catgirl)")
 $CursorNames = @(
     "Arrow", "Help", "AppStarting", "Wait", "Crosshair",
     "IBeam", "NWPen", "No", "SizeNS", "SizeWE",
@@ -17,34 +23,57 @@ $CursorNames = @(
     "Pin", "Person"
 )
 
+$HasBackup = (Test-Path $BackupPath -PathType Leaf)
 $UseBackup = $false
-if ((Test-Path $BackupPath -PathType Leaf) -and (-not $ForceWindowsDefault)) {
-    if ($NoPrompt) {
-        $UseBackup = $true
-    } else {
-        Write-Host ""
-        Write-Host "=== Gemini Neko Cursors 恢复向导 ===" -ForegroundColor Cyan
+
+if (-not $ForceWindowsDefault -and -not $NoPrompt) {
+    Write-Host ""
+    Write-Host "=== Gemini Neko Cursors 恢复 / 卸载向导 ===" -ForegroundColor Cyan
+    if ($HasBackup) {
         Write-Host "检测到你安装前自动备份的原指针方案：" -ForegroundColor Yellow
         Write-Host "  [1] 恢复安装前的原指针方案（推荐）"
         Write-Host "  [2] 重置为 Windows 系统默认指针"
+        Write-Host "  [3] 完全卸载（恢复原方案 + 删除本地指针文件与方案记录）"
         $choice = Read-Host "输入数字 (默认 1)"
-        if ($choice -ne "2") {
+        if ($choice -eq "1" -or [string]::IsNullOrWhiteSpace($choice)) {
             $UseBackup = $true
+        } elseif ($choice -eq "3") {
+            $UseBackup = $true
+            $CleanUninstall = $true
         }
-        Write-Host ""
+    } else {
+        Write-Host "请选择操作：" -ForegroundColor Yellow
+        Write-Host "  [1] 重置为 Windows 系统默认指针（推荐）"
+        Write-Host "  [2] 完全卸载（重置默认 + 删除本地指针文件与方案记录）"
+        $choice = Read-Host "输入数字 (默认 1)"
+        if ($choice -eq "2") {
+            $CleanUninstall = $true
+        }
     }
+    Write-Host ""
+} elseif ($HasBackup -and -not $ForceWindowsDefault) {
+    $UseBackup = $true
 }
 
 if (Get-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue) {
     Remove-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue
 }
 
-if ($UseBackup) {
+if ($UseBackup -and $HasBackup) {
     $Backup = Get-Content -Path $BackupPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $MissingRestored = 0
     foreach ($name in $CursorNames) {
         $val = ""
         if ($Backup.Cursors.PSObject.Properties.Name -contains $name) {
             $val = [string]$Backup.Cursors.$name
+        }
+        if (-not [string]::IsNullOrWhiteSpace($val)) {
+            $expanded = [Environment]::ExpandEnvironmentVariables($val)
+            if (-not (Test-Path -LiteralPath $expanded -PathType Leaf)) {
+                Write-Warning "原方案中的指针文件已不存在，已回退为空：$val ($name)"
+                $val = ""
+                $MissingRestored++
+            }
         }
         Set-ItemProperty -Path $CursorKey -Name $name -Value $val -Type ExpandString
     }
@@ -53,6 +82,9 @@ if ($UseBackup) {
     Set-ItemProperty -Path $CursorKey -Name "(Default)" -Value $defName
     Set-ItemProperty -Path $CursorKey -Name "Scheme Source" -Value $srcVal -Type DWord
     $ResultMsg = if ($defName) { "已还原安装前的指针方案「$defName」！" } else { "已还原安装前的指针配置！" }
+    if ($MissingRestored -gt 0) {
+        $ResultMsg += "（有 $MissingRestored 项因原文件缺失已回退为默认）"
+    }
 } else {
     foreach ($name in $CursorNames) {
         Set-ItemProperty -Path $CursorKey -Name $name -Value "" -Type ExpandString
@@ -60,6 +92,16 @@ if ($UseBackup) {
     Set-ItemProperty -Path $CursorKey -Name "(Default)" -Value ""
     Set-ItemProperty -Path $CursorKey -Name "Scheme Source" -Value 0 -Type DWord
     $ResultMsg = "已重置为 Windows 默认鼠标指针！"
+}
+
+if ($CleanUninstall) {
+    if (Test-Path $SchemesKey) {
+        foreach ($sn in $OwnSchemes) {
+            if (Get-ItemProperty -Path $SchemesKey -Name $sn -ErrorAction SilentlyContinue) {
+                Remove-ItemProperty -Path $SchemesKey -Name $sn -ErrorAction SilentlyContinue
+            }
+        }
+    }
 }
 
 Add-Type -TypeDefinition @"
@@ -72,6 +114,18 @@ public static class CursorRefresherRestore {
 "@
 
 $ok = [CursorRefresherRestore]::SystemParametersInfoW(0x0057, 0, [IntPtr]::Zero, 2)
+
+if ($CleanUninstall -and (Test-Path $InstallDir)) {
+    # 等待系统切换句柄释放后删除本地指针目录
+    Start-Sleep -Milliseconds 300
+    try {
+        Remove-Item -Path $InstallDir -Recurse -Force -ErrorAction Stop
+        $ResultMsg += "`n已同时删除本地指针目录与注册表方案记录。"
+    } catch {
+        Write-Warning "注册表已还原，但部分文件仍被系统占用，注销重登后可手动删除：$InstallDir"
+    }
+}
+
 if ($ok) {
     Write-Host $ResultMsg -ForegroundColor Green
 } else {

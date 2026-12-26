@@ -118,7 +118,7 @@ def write_ani(
     jiffies: int = 4,
     rates: Optional[List[int]] = None,
     title: str = "Gemini-chan Cursor",
-    author: str = "Antigravity Design",
+    author: str = "Gemini Neko Cursors",
 ) -> None:
     """Write a spec-compliant Windows RIFF ACON .ani animated cursor file."""
     n = len(cur_frames_bytes)

@@ -68,9 +68,11 @@ Five cursors (**Unavailable, Help Select, Link Select, Busy/Wait, Text Select**)
 
 ### Option 1: Double-Click Installer (Recommended, No Admin Needed)
 
-1. Download and extract `Gemini-Neko-Cursors-v1.1.1.zip` from [**Releases**](../../releases) (with `SHA256SUMS.txt` checksum included).
+1. Download and **fully extract** `Gemini-Neko-Cursors-v1.1.2.zip` from [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) (verified via `SHA256SUMS.txt`).
 2. Double-click **`Install.bat`** and pick your preferred size (`Mini` / `Standard` / `Large`) and arrow style (`Static` / `Breathing Animated`).
 3. Changes apply **immediately** via `SystemParametersInfoW`—no reboot required.
+
+> 🔒 **SmartScreen note**: Windows may show a SmartScreen warning the first time you run a downloaded `.bat` file. Click **More info → Run anyway**. Every script is open-source and verifiable via `SHA256SUMS.txt`.
 
 ### Option 2: PowerShell CLI
 
@@ -88,7 +90,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Right-click [`Install.inf`](./Install.inf) → **Install** (admin required to write `C:\Windows\Cursors\GeminiChan`), then select **`Gemini Neko Cursors`** in `Control Panel → Mouse → Pointers`.
 
-### ↩️ Restore Previous Scheme / Windows Default
+### ↩️ Restore Previous Scheme / Clean Uninstall
 
 Double-click **`Restore_Default.bat`**, or run:
 
@@ -98,6 +100,9 @@ Double-click **`Restore_Default.bat`**, or run:
 
 # Force reset to built-in Windows Default cursors
 .\Restore_Default_Cursors.ps1 -ForceWindowsDefault -NoPrompt
+
+# Clean uninstall (restore previous + delete local files & registry scheme)
+.\Restore_Default_Cursors.ps1 -CleanUninstall -NoPrompt
 ```
 
 ---

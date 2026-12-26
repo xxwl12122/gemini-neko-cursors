@@ -26,7 +26,26 @@ WEB_CURSORS_DIR = os.path.join(ROOT, "docs", "web_cursors")
 os.makedirs(PREVIEW_DIR, exist_ok=True)
 os.makedirs(WEB_CURSORS_DIR, exist_ok=True)
 
-CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+def _find_browser() -> str:
+    env_p = os.environ.get("CHROME_PATH")
+    if env_p and os.path.isfile(env_p):
+        return env_p
+    candidates = [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    ]
+    for p in candidates:
+        if os.path.isfile(p):
+            return p
+    raise FileNotFoundError(
+        "No Chromium browser (Chrome/Edge) found for SVG rendering. "
+        "Install Chrome/Edge or set the CHROME_PATH environment variable."
+    )
+
+
+CHROME_PATH = _find_browser()
 CELL = 256  # 4x supersampled relative to 64x64
 SIZES_CUR = [32, 48, 64, 96, 128]
 SIZES_ANI = [32, 48, 64, 96]
