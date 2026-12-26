@@ -1,0 +1,83 @@
+name: Verify Cursors & Assets
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify script encodings (UTF-8 BOM for .ps1, no BOM for .bat)
+        shell: python
+        run: |
+          import pathlib, sys
+          ok = True
+          for p in ["Install_Gemini_Cursors.ps1", "Restore_Default_Cursors.ps1"]:
+              raw = pathlib.Path(p).read_bytes()
+              if not raw.startswith(b"\xef\xbb\xbf"):
+                  print(f"FAIL: {p} is missing UTF-8 BOM")
+                  ok = False
+              else:
+                  print(f"OK: {p} has UTF-8 BOM")
+          for p in ["Install.bat", "Restore_Default.bat"]:
+              raw = pathlib.Path(p).read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  print(f"FAIL: {p} should NOT have UTF-8 BOM")
+                  ok = False
+              else:
+                  print(f"OK: {p} has no BOM")
+          sys.exit(0 if ok else 1)
+
+      - name: Check PowerShell script syntax
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($f in @("Install_Gemini_Cursors.ps1", "Restore_Default_Cursors.ps1")) {
+              $errors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errors) | Out-Null
+              if ($errors.Count -gt 0) {
+                  Write-Error "Syntax errors in ${f}: $($errors | Out-String)"
+                  $failed = $true
+              } else {
+                  Write-Host "OK: $f syntax valid"
+              }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Verify all 54 .cur/.ani files via native Windows API
+        run: python build/verify_cursors.py
+
+      - name: Verify showcase & playground media exist
+        shell: python
+        run: |
+          import pathlib, sys
+          required = [
+              "docs/index.html",
+              "docs/preview_sheet.png",
+              "docs/comparison_before_after.png",
+              "docs/demo_normal_breathe.gif",
+              "docs/demo_working.gif",
+              "docs/demo_busy.gif",
+              "docs/demo_link.gif",
+              "docs/web_cursors/01_normal.png",
+              "docs/web_cursors/01_normal_breathe_f00.png",
+              "docs/web_cursors/03_working_f00.png",
+              "docs/web_cursors/04_busy_f00.png",
+              "docs/web_cursors/15_link_f00.png",
+          ]
+          missing = [r for r in required if not pathlib.Path(r).is_file()]
+          if missing:
+              print("MISSING ASSETS:", missing)
+              sys.exit(1)
+          print(f"OK: All {len(required)} required showcase assets exist.")

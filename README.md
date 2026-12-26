@@ -1,5 +1,7 @@
 <div align="center">
 
+**简体中文** | [English](README.en.md)
+
 # ✨ Gemini Neko Cursors
 
 **Gemini 娘 · 四角星猫耳 Windows 11 全 17 状态 4K 高分屏鼠标指针套装**
@@ -10,6 +12,7 @@
 ![Windows 11](https://img.shields.io/badge/Windows-11%20%2F%2010-0078D4?style=flat-square&logo=windows)
 ![4K HiDPI](https://img.shields.io/badge/HiDPI-32~128px%204K-E5B969?style=flat-square)
 ![Presets](https://img.shields.io/badge/Size%20Presets-Mini%20%7C%20Standard%20%7C%20Large-C894FF?style=flat-square)
+![CI](https://github.com/xxwl12122/gemini-neko-cursors/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-44CC88?style=flat-square)
 
 **[🚀 点此进入在线试玩页（无需下载，网页内直接体验）](https://xxwl12122.github.io/gemini-neko-cursors/)**
@@ -22,14 +25,17 @@
 
 ---
 
-## 🌟 v1.1.0 核心亮点
+## 🌟 核心亮点
 
-- **🎮 在线交互试玩页**：支持直接通过 [GitHub Pages](https://xxwl12122.github.io/gemini-neko-cursors/) 体验全 18 枚指针（含可涂鸦魔法笔画布、代码文本框、动态按钮与缩放区）。
-- **🖥️ 4K 超清多分辨率**：静态 `.cur` 内置 **`32 / 48 / 64 / 96 / 128px`** 五档位图，动态 `.ani` 内置 **`32 / 48 / 64 / 96px`** 四档位图，4K 屏和系统指针放大功能下依旧锐利如矢量。
+- **🎮 在线交互试玩页**：通过 [GitHub Pages](https://xxwl12122.github.io/gemini-neko-cursors/) 直接在网页体验全部 18 枚指针（含可涂鸦魔法笔画布、代码文本框、动态按钮与缩放区）。
+- **🖥️ 4K 超清多分辨率**：静态 `.cur` 内置 **`32 / 48 / 64 / 96 / 128px`** 五档位图，动态 `.ani` 内置 **`32 / 48 / 64 / 96px`** 四档位图，4K 屏与系统指针放大功能下依旧锐利如矢量。
 - **📏 三套尺寸预设自由选**：安装包内置 **迷你 `0.68`（`cursors_mini/`）**、**标准 `0.78`（`cursors/`，推荐）**、**萌系大号 `0.95`（`cursors_large/`）**，安装向导一键切换。
-- **✨ 可选「轻呼吸动态主指针」**：额外提供彩蛋版 `01_normal_breathe.ani`（RIFF 自定义 `rate` 帧率块），平时稳静不晃眼，每 ~2.8 秒箭身中央的四角星轻轻流光一闪。
-- **🖱️ 双击即装免折腾**：新增 `Install.bat` / `Restore_Default.bat` 双击启动器，自动清理残留旧指针键（如 `precisionhair`），无需管理员权限即时生效。
-- **全 17 状态完整覆盖**：补齐 Windows 10/11 扩展的 **`位置选择 (Pin)`** 与 **`个人选择 (Person)`**，全部 **54 枚**文件均通过 Windows `LoadCursorFromFileW` 与 `GetIconInfo` 热点校验。
+- **✨ 可选「轻呼吸动态主指针」**：彩蛋版 `01_normal_breathe.ani`（RIFF 自定义 `rate` 帧率块），平时稳静不晃眼，每 ~2.8 秒四角星轻轻流光一闪。
+- **🛡️ 安全原子安装 + 自动备份还原**：
+  - 安装前先完成全部 17 个文件预检，杜绝缺文件留半套状态；
+  - 首次安装自动将你原有的鼠标指针方案备份至 `%LOCALAPPDATA%\GeminiChanCursors\backup_previous_cursors.json`，恢复脚本优先一键还原原方案（也支持强制重置为 Windows 默认）；
+  - PowerShell 脚本采用 **UTF-8 with BOM** 编码，Windows PowerShell 5.1 零乱码零报错，且与 `Install.inf` 统一方案名为 **`Gemini Neko Cursors`**。
+- **全 17 状态完整覆盖**：补齐 Windows 10/11 扩展的 **`位置选择 (Pin)`** 与 **`个人选择 (Person)`**，全部 **54 枚**文件均通过 GitHub Actions CI + Windows `LoadCursorFromFileW` 与 `GetIconInfo` 热点校验。
 
 ---
 
@@ -62,7 +68,7 @@
 
 ### 方式一：双击安装（最推荐，小白友好）
 
-1. 前往 [**Releases**](../../releases) 下载最新的 `Gemini-Neko-Cursors-v1.1.0.zip` 并解压。
+1. 前往 [**Releases**](../../releases) 下载最新的 `Gemini-Neko-Cursors-v1.1.1.zip` 并解压（Release 页面同时提供 `SHA256SUMS.txt` 校验值）。
 2. 双击运行 **`Install.bat`**，按提示选择：
    - 尺寸预设：`[1] 迷你 0.68` / `[2] 标准 0.78（推荐）` / `[3] 萌系大号 0.95`
    - 主指针样式：`[1] 动静结合（推荐）` / `[2] 全动态呼吸主指针（彩蛋版）`
@@ -76,21 +82,25 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 # 交互向导
 .\Install_Gemini_Cursors.ps1
 
-# 或直接指定参数静默安装（例如：大号 + 呼吸动态主指针）
-.\Install_Gemini_Cursors.ps1 -Size Large -AnimatedNormal -NoPrompt
+# 或静默指定参数（例如：标准 + 呼吸动态主指针）
+.\Install_Gemini_Cursors.ps1 -Size Standard -AnimatedNormal -NoPrompt
 ```
 
 ### 方式三：传统右键 INF 安装
 
 1. 右键点击 [`Install.inf`](./Install.inf) → 选择「**安装**」（需要管理员权限写入 `C:\Windows\Cursors\GeminiChan`）。
-2. 打开 `控制面板 → 鼠标 → 指针`，选择方案 `Gemini-chan (Star Catgirl)` 并点击「应用」。
+2. 打开 `控制面板 → 鼠标 → 指针`，选择方案 **`Gemini Neko Cursors`** 并点击「应用」。
 
-### ↩️ 一键恢复默认指针
+### ↩️ 一键恢复原有方案 / 系统默认
 
-双击运行 **`Restore_Default.bat`**，或在 PowerShell 执行：
+双击运行 **`Restore_Default.bat`**（若检测到自动备份，默认优先还原你安装前的原指针方案；也可选择重置为 Windows 默认），或在 PowerShell 执行：
 
 ```powershell
+# 恢复安装前的原指针方案（有备份时）
 .\Restore_Default_Cursors.ps1
+
+# 或强制重置为 Windows 默认指针
+.\Restore_Default_Cursors.ps1 -ForceWindowsDefault -NoPrompt
 ```
 
 > 💡 **小贴士**：微软中文版 Windows 10/11 的「鼠标属性」面板存在一个已知的显示槽位错位 Bug（「位置选择」与「个人选择」两行的图标预览可能互换显示），本套装严格遵循 Windows 注册表标准顺序（第 16 项 `Pin`、第 17 项 `Person`）。
@@ -125,7 +135,10 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ## 🛠️ 自定义大小与重新构建
 
 ```powershell
-# 环境需求：Python 3 + Pillow + numpy + scipy + Google Chrome
+# 安装构建依赖（还需本机安装 Google Chrome 用于 SVG 高清渲染）
+pip install -r build/requirements.txt
+
+# 重新生成、校验与制作 GIF
 python build/generate_cursors.py --preset all   # 可选 standard / mini / large / all
 python build/verify_cursors.py                  # Windows 原生 API 校验全部 54 个文件
 python build/make_gifs.py                       # 重新生成 README 动图

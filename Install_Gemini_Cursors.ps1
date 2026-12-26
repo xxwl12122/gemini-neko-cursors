@@ -1,4 +1,4 @@
-﻿# Gemini 娘 · 四角星猫耳 鼠标指针一键安装脚本 (Windows 11 / 10)
+﻿# Gemini Neko Cursors 一键安装脚本 (Windows 11 / 10)
 # 支持交互式选择，也支持命令行参数：
 #   .\Install_Gemini_Cursors.ps1 -Size Mini|Standard|Large [-AnimatedNormal] [-NoPrompt]
 
@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 # 如果未传入参数且未禁止交互，显示中文选择菜单
 if (-not $Size -and -not $NoPrompt) {
     Write-Host ""
-    Write-Host "=== Gemini Neko Cursors v1.1.0 安装向导 ===" -ForegroundColor Cyan
+    Write-Host "=== Gemini Neko Cursors v1.1.1 安装向导 ===" -ForegroundColor Cyan
     Write-Host "请选择指针尺寸预设：" -ForegroundColor Yellow
     Write-Host "  [1] 迷你 (Mini / 0.68 比例，精致小巧)"
     Write-Host "  [2] 标准 (Standard / 0.78 比例，推荐，贴近原生)"
@@ -55,12 +55,8 @@ if (-not (Test-Path $SourceDir)) {
 }
 
 $InstallDir = Join-Path $env:LOCALAPPDATA "GeminiChanCursors"
-$SchemeName = "Gemini-chan (四角星猫耳)"
-
-Write-Host "正在安装 [$Size] 预设，复制指针文件到：$InstallDir" -ForegroundColor Cyan
-New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-Copy-Item -Path (Join-Path $SourceDir "*") -Destination $InstallDir -Force
-
+$SchemeName = "Gemini Neko Cursors"
+$LegacySchemeNames = @("Gemini-chan (四角星猫耳)", "Gemini-chan (Star Catgirl)")
 $ArrowFile = if ($AnimatedNormal) { "01_normal_breathe.ani" } else { "01_normal.cur" }
 
 # 17 个 Windows 11 完整指针映射（顺序必须严格对应 Schemes 注册表值）
@@ -84,25 +80,81 @@ $CursorMap = [ordered]@{
     "Person"      = "17_person.cur"
 }
 
+# === 阶段一：原子预检（在复制和改动任何注册表之前，确保所有 17 个源文件齐全） ===
+$MissingSource = @()
+foreach ($entry in $CursorMap.GetEnumerator()) {
+    $srcFile = Join-Path $SourceDir $entry.Value
+    if (-not (Test-Path $srcFile -PathType Leaf)) {
+        $MissingSource += $srcFile
+    }
+}
+if ($MissingSource.Count -gt 0) {
+    $list = ($MissingSource -join "`n  - ")
+    throw "源目录缺少以下指针文件，已取消安装（未修改系统注册表）：`n  - $list"
+}
+
+Write-Host "正在安装 [$Size] 预设，复制指针文件到：$InstallDir" -ForegroundColor Cyan
+New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
+Copy-Item -Path (Join-Path $SourceDir "*") -Destination $InstallDir -Force
+
+# === 阶段二：目标文件完整性校验 ===
+$MissingTarget = @()
+foreach ($entry in $CursorMap.GetEnumerator()) {
+    $dstFile = Join-Path $InstallDir $entry.Value
+    if (-not (Test-Path $dstFile -PathType Leaf)) {
+        $MissingTarget += $dstFile
+    }
+}
+if ($MissingTarget.Count -gt 0) {
+    $list = ($MissingTarget -join "`n  - ")
+    throw "目标目录文件校验失败，已取消注册表写入：`n  - $list"
+}
+
 $CursorKey = "HKCU:\Control Panel\Cursors"
 $SchemesKey = "HKCU:\Control Panel\Cursors\Schemes"
+$BackupPath = Join-Path $InstallDir "backup_previous_cursors.json"
 
-# 清理可能残留的旧第三方指针键
+# === 阶段三：首次安装时自动备份用户原有指针方案（不覆盖已有备份） ===
+$CurrentProps = Get-ItemProperty -Path $CursorKey
+$CurrentDefault = [string]$CurrentProps.'(default)'
+$CurrentArrow = [string]$CurrentProps.Arrow
+$OwnSchemes = @($SchemeName) + $LegacySchemeNames
+$IsAlreadyOurs = ($OwnSchemes -contains $CurrentDefault) -or ($CurrentArrow -like "*GeminiChanCursors*")
+
+if ((-not (Test-Path $BackupPath)) -and (-not $IsAlreadyOurs)) {
+    $BackupCursors = [ordered]@{}
+    foreach ($name in $CursorMap.Keys) {
+        $val = $CurrentProps.$name
+        $BackupCursors[$name] = if ($null -eq $val) { "" } else { [string]$val }
+    }
+    $BackupObj = [ordered]@{
+        SavedAt      = (Get-Date -Format "o")
+        Default      = $CurrentDefault
+        SchemeSource = if ($null -eq $CurrentProps.'Scheme Source') { 0 } else { [int]$CurrentProps.'Scheme Source' }
+        Cursors      = $BackupCursors
+    }
+    $BackupObj | ConvertTo-Json -Depth 4 | Set-Content -Path $BackupPath -Encoding UTF8
+    Write-Host "已自动备份你原有的鼠标指针方案到：$BackupPath" -ForegroundColor DarkCyan
+}
+
+# === 阶段四：写入注册表（清理旧版重复方案名与残留第三方键） ===
+if (-not (Test-Path $SchemesKey)) {
+    New-Item -Path $SchemesKey -Force | Out-Null
+}
+foreach ($oldName in $LegacySchemeNames) {
+    if (Get-ItemProperty -Path $SchemesKey -Name $oldName -ErrorAction SilentlyContinue) {
+        Remove-ItemProperty -Path $SchemesKey -Name $oldName -ErrorAction SilentlyContinue
+        Write-Host "已清理旧版方案名称：$oldName" -ForegroundColor DarkGray
+    }
+}
 if (Get-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue) {
     Remove-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue
     Write-Host "已清理残留的旧第三方指针键 (precisionhair)。" -ForegroundColor DarkGray
 }
 
-if (-not (Test-Path $SchemesKey)) {
-    New-Item -Path $SchemesKey -Force | Out-Null
-}
-
 $FullPaths = @()
 foreach ($entry in $CursorMap.GetEnumerator()) {
     $targetFile = Join-Path $InstallDir $entry.Value
-    if (-not (Test-Path $targetFile)) {
-        throw "缺少指针文件：$targetFile"
-    }
     Set-ItemProperty -Path $CursorKey -Name $entry.Key -Value $targetFile -Type ExpandString
     $FullPaths += $targetFile
 }
@@ -125,7 +177,7 @@ public static class CursorRefresher {
 $ok = [CursorRefresher]::SystemParametersInfoW(0x0057, 0, [IntPtr]::Zero, 2)
 $modeText = if ($AnimatedNormal) { "全动态呼吸主指针" } else { "动静结合（静态主指针）" }
 if ($ok) {
-    Write-Host "安装完成！已切换为「$SchemeName」[$Size / $modeText]，老大可以立即体验。" -ForegroundColor Green
+    Write-Host "安装完成！已切换为「$SchemeName」[$Size / $modeText]，现在即可体验。" -ForegroundColor Green
 } else {
     Write-Warning "注册表已更新，但即时刷新返回 false。可注销重新登录或在「鼠标设置」中点击应用。"
 }

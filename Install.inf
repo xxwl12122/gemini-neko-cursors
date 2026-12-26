@@ -54,7 +54,7 @@ HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,
 
 [Strings]
 CUR_DIR      = "Cursors\GeminiChan"
-SCHEME_NAME  = "Gemini-chan (Star Catgirl)"
+SCHEME_NAME  = "Gemini Neko Cursors"
 pointer      = "01_normal.cur"
 help         = "02_help.cur"
 work         = "03_working.ani"
