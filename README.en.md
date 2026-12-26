@@ -10,7 +10,7 @@
 
 <br/>
 
-[![Live Playground](https://img.shields.io/badge/🎮_Live_Playground-Try_Online-ff7eb6?style=for-the-badge)](https://xxwl12122.github.io/gemini-neko-cursors/)&nbsp;&nbsp;[![Download v1.2.0](https://img.shields.io/badge/⬇_Download_v1.2.0_ZIP-7C69EF?style=for-the-badge)](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest)
+[![Live Playground](https://img.shields.io/badge/🎮_Live_Playground-Try_Online-ff7eb6?style=for-the-badge)](https://xxwl12122.github.io/gemini-neko-cursors/)&nbsp;&nbsp;[![Download v1.2.1](https://img.shields.io/badge/⬇_Download_v1.2.1_ZIP-7C69EF?style=for-the-badge)](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest)
 
 <br/>
 
@@ -19,7 +19,7 @@
 ![Themes](https://img.shields.io/badge/Themes-Navy%20%26%20Sakura%20Pink-FF9EC7?style=flat-square)
 ![Verified](https://img.shields.io/badge/Verified%20Files-108%20%282%20Themes%20×%203%20Sizes%29-C894FF?style=flat-square)
 ![CI](https://github.com/xxwl12122/gemini-neko-cursors/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/badge/License-MIT-44CC88?style=flat-square)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-555555?style=flat-square)](./LICENSE)
 
 <br/>
 
@@ -69,7 +69,7 @@
 
 ### Option 1: Double-Click Installer (Recommended, No Admin Needed)
 
-1. Download and **fully extract** `Gemini-Neko-Cursors-v1.2.0.zip` from [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) (verified via `SHA256SUMS.txt`).
+1. Download and **fully extract** `Gemini-Neko-Cursors-v1.2.1.zip` from [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) (verified via `SHA256SUMS.txt`).
 2. Double-click **`Install.bat`** and choose your **Theme** (`Navy` / `Pink`), **Size** (`Mini` / `Standard` / `Large`), and **Arrow Mode** (`Static` / `Breathing Animated`).
 3. Applies **immediately** via `SystemParametersInfoW`—no reboot required.
 
@@ -113,6 +113,17 @@ python build/verify_cursors.py          # Verifies all 108 files via Windows API
 
 ---
 
-## 📄 License
+## 📄 Attribution, Credits & License (CC BY-NC-SA 4.0)
 
-Released under the [MIT License](./LICENSE).
+This project is a **non-commercial derivative work**. Credits and source references:
+
+- **Original Character Design & Artwork**: [ZipZipPipe (胖次狐)](https://space.bilibili.com/4168597)
+- **Horizontal Reference Sheet ("Gemini-chan · Starlight Catgirl")**: [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) (licensed under **CC BY-NC-SA 4.0**)
+
+In compliance with the reference sheet license, this repository (all `.cur` / `.ani` cursors, scripts, web playground, previews, and docs) is licensed under **[CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike 4.0 International)](./LICENSE)**:
+
+- **Non-commercial use only**;
+- **Attribution required** (credit ZipZipPipe / 胖次狐, `lmy414/ai-chan-sheets`, and this repository);
+- **ShareAlike** — distribute derivatives under the same CC BY-NC-SA 4.0 license.
+
+All rights to the original character design remain with the original creator(s). If any rights holder has concerns, please open an [Issue](https://github.com/xxwl12122/gemini-neko-cursors/issues) and we will promptly update or remove the content.

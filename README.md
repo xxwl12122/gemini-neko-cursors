@@ -10,7 +10,7 @@
 
 <br/>
 
-[![在线试玩 Live Playground](https://img.shields.io/badge/🎮_在线试玩_Live_Playground-ff7eb6?style=for-the-badge)](https://xxwl12122.github.io/gemini-neko-cursors/)&nbsp;&nbsp;[![下载最新版本 v1.2.0](https://img.shields.io/badge/⬇_下载_v1.2.0_ZIP-7C69EF?style=for-the-badge)](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest)
+[![在线试玩 Live Playground](https://img.shields.io/badge/🎮_在线试玩_Live_Playground-ff7eb6?style=for-the-badge)](https://xxwl12122.github.io/gemini-neko-cursors/)&nbsp;&nbsp;[![下载最新版本 v1.2.1](https://img.shields.io/badge/⬇_下载_v1.2.1_ZIP-7C69EF?style=for-the-badge)](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest)
 
 <br/>
 
@@ -19,7 +19,7 @@
 ![Themes](https://img.shields.io/badge/Themes-Navy%20%26%20Sakura%20Pink-FF9EC7?style=flat-square)
 ![Presets](https://img.shields.io/badge/Verified%20Files-108%20%282%20Themes%20×%203%20Sizes%29-C894FF?style=flat-square)
 ![CI](https://github.com/xxwl12122/gemini-neko-cursors/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/badge/License-MIT-44CC88?style=flat-square)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-555555?style=flat-square)](./LICENSE)
 
 <br/>
 
@@ -69,7 +69,7 @@
 
 ### 方式一：双击安装（推荐，免管理员权限）
 
-1. 前往 [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) 下载最新的 `Gemini-Neko-Cursors-v1.2.0.zip` 并**完整解压**到一个普通文件夹（附带 `SHA256SUMS.txt` 校验值）。
+1. 前往 [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) 下载最新的 `Gemini-Neko-Cursors-v1.2.1.zip` 并**完整解压**到一个普通文件夹（附带 `SHA256SUMS.txt` 校验值）。
 2. 双击运行 **`Install.bat`**，按中文向导依次选择：
    - **配色主题**：`[1] 深蓝星穹 Navy` / `[2] 粉白樱星 Pink`
    - **尺寸预设**：`[1] 迷你 0.68` / `[2] 标准 0.78（推荐）` / `[3] 萌系大号 0.95`
@@ -152,6 +152,17 @@ python build/verify_cursors.py                  # Windows API 校验全部 108 �
 
 ---
 
-## 📄 开源协议
+## 📄 素材出处、致谢与授权（CC BY-NC-SA 4.0）
 
-本项目基于 [MIT License](./LICENSE) 开源。
+本项目为**非商业二次创作**，相关素材出处与权利归属如下：
+
+- **原始角色形象与立绘原作者**：[ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)
+- **参考设定图集出处（Gemini 娘 · 四角星猫耳横版完整设定图）**：[lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)（设定图补全部分采用 **CC BY-NC-SA 4.0** 协议）
+
+本仓库所有成品指针、脚本、网页试玩页、预览图与文档同样遵循 **[CC BY-NC-SA 4.0（署名 - 非商业性使用 - 相同方式共享 4.0 国际）](./LICENSE)** 协议：
+
+- **禁止商业用途**；
+- **转载或二次修改须保留署名**（ZipZipPipe / 胖次狐、`lmy414/ai-chan-sheets` 与本仓库）；
+- **衍生作品须以相同协议（CC BY-NC-SA 4.0）共享**。
+
+原始角色形象与立绘权利归原作者所有。如原作者或权利方认为本项目有任何不妥之处，欢迎提交 [Issue](https://github.com/xxwl12122/gemini-neko-cursors/issues)，我们会第一时间修改或删除。

@@ -100,7 +100,7 @@ def main() -> None:
 
     # Version pill beside mascot
     draw.rounded_rectangle((222, 108, 326, 144), radius=18, fill=(247, 163, 242, 255))
-    draw.text((241, 112), "v1.2.0", font=f_ver, fill=(28, 20, 56, 255))
+    draw.text((241, 112), "v1.2.1", font=f_ver, fill=(28, 20, 56, 255))
     draw.rounded_rectangle((340, 108, 548, 144), radius=18, fill=(38, 32, 76, 220), outline=(240, 202, 123, 180), width=1)
     draw.text((362, 112), "Windows 11 / 10", font=f_ver, fill=(255, 242, 204, 255))
 
@@ -162,9 +162,13 @@ def main() -> None:
         lw = bbox[2] - bbox[0]
         draw.text((x0 + (tw - lw) // 2, y0 + 114), lbl, font=f_tile, fill=txt_col)
 
-    # Bottom right pill note
-    draw.rounded_rectangle((684, 558, 1138, 598), radius=20, fill=(36, 28, 66, 220), outline=(240, 202, 123, 140), width=1)
-    draw.text((714, 567), "14 Static .cur  +  4 Animated .ani  ·  MIT License", font=f_chip, fill=(255, 244, 212, 255))
+    # Bottom right pill note (centered)
+    pill_box = (660, 558, 1162, 598)
+    draw.rounded_rectangle(pill_box, radius=20, fill=(36, 28, 66, 220), outline=(240, 202, 123, 140), width=1)
+    pill_txt = "14 Static .cur  +  4 Animated .ani  ·  CC BY-NC-SA 4.0"
+    pb = draw.textbbox((0, 0), pill_txt, font=f_chip)
+    pw = pb[2] - pb[0]
+    draw.text((pill_box[0] + (pill_box[2] - pill_box[0] - pw) // 2, 567), pill_txt, font=f_chip, fill=(255, 244, 212, 255))
 
     canvas.convert("RGB").save(OUT_PNG, quality=95)
     print(f"Saved Social Preview: {OUT_PNG} ({os.path.getsize(OUT_PNG)/1024:.1f} KB)")
