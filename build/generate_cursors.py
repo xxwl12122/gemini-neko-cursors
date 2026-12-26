@@ -309,6 +309,7 @@ def normal_arrow_body(scale: float = 1.0, tx: float = 0.0, ty: float = 0.0, with
         <path d="M 102,166 Q 126,184 148,176 Q 134,196 112,190 Z" fill="url(#navyBody)" stroke="#1A173B" stroke-width="3.6" stroke-linejoin="round"/>
         <path d="M 108,170 Q 124,182 138,178" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
         <!-- Dangling mini gold charm chain -->
+        <line x1="112" y1="176" x2="118" y2="210" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
         <line x1="112" y1="176" x2="118" y2="210" stroke="#1A173B" stroke-width="7" stroke-linecap="round"/>
         <line x1="112" y1="176" x2="118" y2="210" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"/>
         {mini_sparkle_svg(119, 214, 15, fill="#FFE699", stroke="#1A173B", sw=3.2)}
@@ -321,7 +322,7 @@ def normal_arrow_body(scale: float = 1.0, tx: float = 0.0, ty: float = 0.0, with
       {dangles}
       {ears}
       <!-- Pearlescent white outer halo -->
-      <path d="{d_outer}" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="{d_outer}" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
       <!-- Dark indigo crisp outline -->
       <path d="{d_outer}" fill="url(#navyBody)" stroke="#1A173B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
       <!-- Beveled faceted wings -->
@@ -531,7 +532,7 @@ def svg_06_text() -> str:
     prism = "M 128,104 Q 131,125 138,128 Q 131,131 128,152 Q 125,131 118,128 Q 125,125 128,104 Z"
     return f'''
     <g filter="url(#drop)">
-      <path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
+      <path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
       <path d="{d}" fill="url(#navyBody)" stroke="#1A173B" stroke-width="7" stroke-linejoin="round"/>
       <!-- Pink inner ear accents on top serif -->
       <polygon points="100,32 109,26 118,41 105,45" fill="url(#earPink)"/>
@@ -838,7 +839,7 @@ for _old, _new in [
 def apply_pink_theme(inner: str) -> str:
     """Recolor inline SVG tokens into Sakura Pink-White with rich plum-rose outline for high contrast."""
     replacements = [
-        ("#1A173B", "#5A214B"),
+        ("#1A173B", "#3A1030"),
         ("#4F4B9E", "#FFF7FB"),
         ("#231F52", "#F7BEDA"),
         ("#4C479C", "#FFFFFF"),

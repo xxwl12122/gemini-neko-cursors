@@ -163,7 +163,7 @@ def build_preview(theme: str = "navy") -> None:
         else "• 配色：深蓝金边 #24224F + 香槟金 + 虹彩四角星 + 蓝紫猫耳/猫尾"
     )
     draw.text((info_x0 + 26, info_y0 + 126), palette_line, font=f_sub, fill=(205, 198, 245, 255))
-    draw.text((info_x0 + 26, info_y0 + 158), "• 一键脚本自动写入注册表并广播刷新，即时生效", font=f_sub, fill=(176, 170, 218, 255))
+    draw.text((info_x0 + 26, info_y0 + 158), "• 原设：ZipZipPipe（胖次狐） / 图集：lmy414/ai-chan-sheets · CC BY-NC-SA 4.0", font=load_font(15), fill=(192, 186, 232, 255))
 
     # Bottom section: Animation Filmstrips for the 3 .ani cursors
     sec_y = start_y + 4 * (card_h + gap_y) + 18
