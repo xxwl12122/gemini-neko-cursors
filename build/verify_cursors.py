@@ -6,11 +6,12 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CURSOR_DIR = os.path.join(ROOT, "cursors")
+PRESET_DIRS = ["cursors", "cursors_mini", "cursors_large"]
 
 # Expected (filename, hotspot_x_at_32, hotspot_y_at_32, is_ani)
 EXPECTED = [
     ("01_normal.cur", 2, 2, False),
+    ("01_normal_breathe.ani", 2, 2, True),
     ("02_help.cur", 2, 2, False),
     ("03_working.ani", 2, 2, True),
     ("04_busy.ani", 16, 16, True),
@@ -69,52 +70,60 @@ gdi32.GetObjectW.restype = ctypes.c_int
 
 def main() -> int:
     ok = True
-    print(f"{'File':<22} {'Size(KB)':>8} {'Loaded':>7} {'W×H':>8} {'Hotspot':>10} {'Expected(32)':>14} {'Status'}")
-    print("-" * 86)
-    for fname, exp_x, exp_y, is_ani in EXPECTED:
-        path = os.path.join(CURSOR_DIR, fname)
-        if not os.path.exists(path):
-            print(f"{fname:<22} {'MISSING':>8}")
+    total_checked = 0
+    for subdir in PRESET_DIRS:
+        cdir = os.path.join(ROOT, subdir)
+        if not os.path.isdir(cdir):
+            print(f"MISSING PRESET DIR: {cdir}")
             ok = False
             continue
-        fsize_kb = os.path.getsize(path) / 1024.0
-        hcur = user32.LoadCursorFromFileW(path)
-        if not hcur:
-            print(f"{fname:<22} {fsize_kb:8.1f} {'FAIL':>7}")
-            ok = False
-            continue
+        print(f"\n=== Verifying {subdir}/ ===")
+        print(f"{'File':<24} {'Size(KB)':>8} {'Loaded':>7} {'W×H':>8} {'Hotspot':>10} {'Expected(32)':>14} {'Status'}")
+        print("-" * 88)
+        for fname, exp_x, exp_y, is_ani in EXPECTED:
+            total_checked += 1
+            path = os.path.join(cdir, fname)
+            if not os.path.exists(path):
+                print(f"{fname:<24} {'MISSING':>8}")
+                ok = False
+                continue
+            fsize_kb = os.path.getsize(path) / 1024.0
+            hcur = user32.LoadCursorFromFileW(path)
+            if not hcur:
+                print(f"{fname:<24} {fsize_kb:8.1f} {'FAIL':>7}")
+                ok = False
+                continue
 
-        info = ICONINFO()
-        got_info = user32.GetIconInfo(hcur, ctypes.byref(info))
-        w = h = 0
-        hx = hy = -1
-        if got_info:
-            hx, hy = int(info.xHotspot), int(info.yHotspot)
-            bm = BITMAP()
-            target_bm = info.hbmColor if info.hbmColor else info.hbmMask
-            if target_bm and gdi32.GetObjectW(target_bm, ctypes.sizeof(BITMAP), ctypes.byref(bm)):
-                w, h = int(bm.bmWidth), int(bm.bmHeight)
-            if info.hbmColor:
-                gdi32.DeleteObject(info.hbmColor)
-            if info.hbmMask:
-                gdi32.DeleteObject(info.hbmMask)
-        user32.DestroyCursor(hcur)
+            info = ICONINFO()
+            got_info = user32.GetIconInfo(hcur, ctypes.byref(info))
+            w = h = 0
+            hx = hy = -1
+            if got_info:
+                hx, hy = int(info.xHotspot), int(info.yHotspot)
+                bm = BITMAP()
+                target_bm = info.hbmColor if info.hbmColor else info.hbmMask
+                if target_bm and gdi32.GetObjectW(target_bm, ctypes.sizeof(BITMAP), ctypes.byref(bm)):
+                    w, h = int(bm.bmWidth), int(bm.bmHeight)
+                if info.hbmColor:
+                    gdi32.DeleteObject(info.hbmColor)
+                if info.hbmMask:
+                    gdi32.DeleteObject(info.hbmMask)
+            user32.DestroyCursor(hcur)
 
-        # Windows loads system metric size (often 32px or scaled with DPI); check proportional hotspot
-        if w > 0:
-            scale = w / 32.0
-            sx = round(exp_x * scale)
-            sy = round(exp_y * scale)
-            match = (abs(hx - sx) <= 1 and abs(hy - sy) <= 1)
-        else:
-            match = False
-        status = "OK" if (got_info and match) else "CHECK"
-        if status != "OK":
-            ok = False
-        print(f"{fname:<22} {fsize_kb:8.1f} {'YES':>7} {f'{w}x{h}':>8} {f'({hx},{hy})':>10} {f'({exp_x},{exp_y})':>14} {status}")
+            if w > 0:
+                scale = w / 32.0
+                sx = round(exp_x * scale)
+                sy = round(exp_y * scale)
+                match = (abs(hx - sx) <= 1 and abs(hy - sy) <= 1)
+            else:
+                match = False
+            status = "OK" if (got_info and match) else "CHECK"
+            if status != "OK":
+                ok = False
+            print(f"{fname:<24} {fsize_kb:8.1f} {'YES':>7} {f'{w}x{h}':>8} {f'({hx},{hy})':>10} {f'({exp_x},{exp_y})':>14} {status}")
 
-    print("-" * 86)
-    print("ALL CURSORS PASSED WINDOWS API VERIFICATION!" if ok else "SOME CURSORS NEED ATTENTION!")
+    print("-" * 88)
+    print(f"CHECKED {total_checked} FILES: " + ("ALL CURSORS PASSED WINDOWS API VERIFICATION!" if ok else "SOME CURSORS NEED ATTENTION!"))
     return 0 if ok else 1
 
 

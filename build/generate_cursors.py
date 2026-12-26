@@ -3,6 +3,7 @@ using 256x256 supersampled SVGs rendered via Headless Chrome with exact
 White+Black difference matting for flawless anti-aliased transparency.
 """
 
+import argparse
 import base64
 import math
 import os
@@ -20,15 +21,22 @@ from cursor_io import encode_cur_bytes, write_ani, write_cur
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(ROOT, "build", "assets")
-OUT_DIR = os.path.join(ROOT, "cursors")
 PREVIEW_DIR = os.path.join(ROOT, "build", "frames_preview")
-os.makedirs(OUT_DIR, exist_ok=True)
+WEB_CURSORS_DIR = os.path.join(ROOT, "docs", "web_cursors")
 os.makedirs(PREVIEW_DIR, exist_ok=True)
+os.makedirs(WEB_CURSORS_DIR, exist_ok=True)
 
 CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 CELL = 256  # 4x supersampled relative to 64x64
-SIZES = [32, 48, 64]
+SIZES_CUR = [32, 48, 64, 96, 128]
+SIZES_ANI = [32, 48, 64, 96]
 VISUAL_SCALE = 0.78
+
+PRESETS = {
+    "standard": (0.78, "cursors"),
+    "mini": (0.68, "cursors_mini"),
+    "large": (0.95, "cursors_large"),
+}
 
 
 def scale_about(inner: str, hx64: int, hy64: int, scale: float = VISUAL_SCALE) -> str:
@@ -313,6 +321,38 @@ def normal_arrow_body(scale: float = 1.0, tx: float = 0.0, ty: float = 0.0, with
 
 def svg_01_normal() -> str:
     return f'<g filter="url(#drop)">{normal_arrow_body(scale=1.10, tx=0, ty=0, with_dangles=True)}</g>'
+
+
+def svg_01_normal_breathe(frame: int, total: int = 8) -> str:
+    """Calm breathing-star normal pointer: rock-steady arrow tip & silhouette,
+    frame 0 is exact idle; frames 1..7 sweep a soft pearlescent shimmer across the star & charms.
+    """
+    base = normal_arrow_body(scale=1.10, tx=0, ty=0, with_dangles=True)
+    if frame == 0:
+        return f'<g filter="url(#drop)">{base}</g>'
+
+    # Smooth bell pulse peaking around frame 4 (0 -> 1 -> 0 across frames 1..7)
+    p = math.sin((frame / total) * math.pi)
+    glow_r = 28.0 + 18.0 * p
+    glow_op = 0.25 + 0.65 * p
+    glint_r = 16.0 + 14.0 * p
+    glint_rot = (frame - 4) * 10.0
+    charm_op = 0.35 + 0.60 * p
+
+    # Exact transformed coordinates of normal_arrow_body(scale=1.10, tx=0, ty=0):
+    # star (56,89) -> (60.0, 96.3); gold charm (119,214) -> (129.3, 233.8); cyan charm (152,198) -> (165.6, 216.2)
+    return f'''
+    <g filter="url(#drop)">
+      {base}
+      <!-- Soft breathing aura over inlaid Gemini star -->
+      <circle cx="60.0" cy="96.3" r="{glow_r:.2f}" fill="url(#starGlow)" opacity="{glow_op:.3f}"/>
+      <g transform="translate(60.0,96.3) rotate({glint_rot:.2f})" opacity="{min(1.0, p * 1.15):.3f}">
+        <path d="M 0,{-glint_r:.2f} Q 0,0 {glint_r:.2f},0 Q 0,0 0,{glint_r:.2f} Q 0,0 {-glint_r:.2f},0 Q 0,0 0,{-glint_r:.2f} Z" fill="#FFFFFF"/>
+      </g>
+      <!-- Gentle twinkle on dangling charms -->
+      <circle cx="129.3" cy="233.8" r="{8 + 9 * p:.2f}" fill="url(#starGlow)" opacity="{charm_op:.3f}"/>
+      <circle cx="165.6" cy="216.2" r="{7 + 8 * p:.2f}" fill="url(#starGlow)" opacity="{charm_op:.3f}"/>
+    </g>'''
 
 
 def svg_02_help() -> str:
@@ -855,8 +895,8 @@ def render_svg_batch(svg_contents: List[str], batch_name: str, cols_pairs: int =
     return results
 
 
-def downsample_multires(img_256: Image.Image) -> Dict[int, Image.Image]:
-    """Premultiplied-alpha safe Lanczos downsampling to 64, 48, 32 px with subtle crispness."""
+def downsample_multires(img_256: Image.Image, sizes: List[int]) -> Dict[int, Image.Image]:
+    """Premultiplied-alpha safe Lanczos downsampling to the requested square sizes."""
     arr = np.array(img_256, dtype=np.float32)
     a = arr[:, :, 3:4] / 255.0
     # Premultiply to eliminate any dark RGB bleed around anti-aliased edges
@@ -864,7 +904,7 @@ def downsample_multires(img_256: Image.Image) -> Dict[int, Image.Image]:
     prem_im = Image.fromarray(np.clip(prem, 0, 255).astype(np.uint8), mode="RGBA")
 
     out = {}
-    for sz in SIZES:
+    for sz in sizes:
         res = prem_im.resize((sz, sz), Image.Resampling.LANCZOS)
         rarr = np.array(res, dtype=np.float32)
         ra = rarr[:, :, 3:4] / 255.0
@@ -874,12 +914,16 @@ def downsample_multires(img_256: Image.Image) -> Dict[int, Image.Image]:
     return out
 
 
-def make_hotspots(hx64: int, hy64: int) -> Dict[int, Tuple[int, int]]:
-    return {sz: (round(hx64 * sz / 64.0), round(hy64 * sz / 64.0)) for sz in SIZES}
+def make_hotspots(hx64: int, hy64: int, sizes: List[int]) -> Dict[int, Tuple[int, int]]:
+    return {sz: (round(hx64 * sz / 64.0), round(hy64 * sz / 64.0)) for sz in sizes}
 
 
-def main() -> None:
-    # 1. Static 12 cursors batch
+def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web: bool = False) -> None:
+    out_dir = os.path.join(ROOT, out_subdir)
+    os.makedirs(out_dir, exist_ok=True)
+    print(f"\n=== Generating preset '{preset_name}' (scale={scale:.2f}) -> {out_subdir}/ ===")
+
+    # 1. Static 14 cursors batch (32/48/64/96/128px 4K HiDPI)
     static_defs = [
         ("01_normal", 4, 4, svg_01_normal()),
         ("02_help", 4, 4, svg_02_help()),
@@ -896,49 +940,115 @@ def main() -> None:
         ("16_pin", 16, 4, svg_16_pin()),
         ("17_person", 16, 4, svg_17_person()),
     ]
-    static_imgs = render_svg_batch([scale_about(d[3], d[1], d[2]) for d in static_defs], "static", cols_pairs=4)
-
+    static_imgs = render_svg_batch(
+        [scale_about(d[3], d[1], d[2], scale) for d in static_defs],
+        f"{preset_name}_static",
+        cols_pairs=4,
+    )
     for (name, hx, hy, _), img in zip(static_defs, static_imgs):
-        img.save(os.path.join(PREVIEW_DIR, f"{name}.png"))
-        frames = downsample_multires(img)
-        out_path = os.path.join(OUT_DIR, f"{name}.cur")
-        write_cur(out_path, frames, make_hotspots(hx, hy))
-        print(f"  Wrote {out_path} (hotspot 64px=({hx},{hy}))")
+        frames = downsample_multires(img, SIZES_CUR)
+        if export_web:
+            img.save(os.path.join(PREVIEW_DIR, f"{name}.png"))
+            frames[48].save(os.path.join(WEB_CURSORS_DIR, f"{name}.png"))
+        out_path = os.path.join(out_dir, f"{name}.cur")
+        write_cur(out_path, frames, make_hotspots(hx, hy, SIZES_CUR))
+        print(f"  Wrote {name}.cur (5 sizes: {SIZES_CUR})")
 
-    # 2. 03_working.ani (12 frames, 4 jiffies = 15 fps)
-    w_svgs = [scale_about(svg_03_working(i, 12), 4, 4) for i in range(12)]
-    w_imgs = render_svg_batch(w_svgs, "working", cols_pairs=4)
-    w_cur_frames = []
+    # 2. 01_normal_breathe.ani (8 frames, custom rate chunk: calm 140 jiffies hold + 7x 4-jiffy shimmer)
+    nb_rates = [140, 4, 4, 4, 4, 4, 4, 4]
+    nb_svgs = [scale_about(svg_01_normal_breathe(i, 8), 4, 4, scale) for i in range(8)]
+    nb_imgs = render_svg_batch(nb_svgs, f"{preset_name}_breathe", cols_pairs=4)
+    nb_frames = []
+    for i, img in enumerate(nb_imgs):
+        mr = downsample_multires(img, SIZES_ANI)
+        if export_web:
+            img.save(os.path.join(PREVIEW_DIR, f"01_normal_breathe_f{i:02d}.png"))
+            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"01_normal_breathe_f{i:02d}.png"))
+        nb_frames.append(encode_cur_bytes(mr, make_hotspots(4, 4, SIZES_ANI)))
+    write_ani(
+        os.path.join(out_dir, "01_normal_breathe.ani"),
+        nb_frames,
+        jiffies=4,
+        rates=nb_rates,
+        title="Gemini Normal Breathe",
+        author="Gemini Neko Cursors",
+    )
+    print(f"  Wrote 01_normal_breathe.ani (8 frames, custom rates)")
+
+    # 3. 03_working.ani (12 frames @ 15 fps)
+    w_svgs = [scale_about(svg_03_working(i, 12), 4, 4, scale) for i in range(12)]
+    w_imgs = render_svg_batch(w_svgs, f"{preset_name}_working", cols_pairs=4)
+    w_frames = []
     for i, img in enumerate(w_imgs):
-        img.save(os.path.join(PREVIEW_DIR, f"03_working_f{i:02d}.png"))
-        w_cur_frames.append(encode_cur_bytes(downsample_multires(img), make_hotspots(4, 4)))
-    w_path = os.path.join(OUT_DIR, "03_working.ani")
-    write_ani(w_path, w_cur_frames, jiffies=4, title="Gemini Working", author="Gemini-chan Cursor Pack")
-    print(f"  Wrote {w_path} (12 frames @ 15fps)")
+        mr = downsample_multires(img, SIZES_ANI)
+        if export_web:
+            img.save(os.path.join(PREVIEW_DIR, f"03_working_f{i:02d}.png"))
+            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"03_working_f{i:02d}.png"))
+        w_frames.append(encode_cur_bytes(mr, make_hotspots(4, 4, SIZES_ANI)))
+    write_ani(
+        os.path.join(out_dir, "03_working.ani"),
+        w_frames,
+        jiffies=4,
+        title="Gemini Working",
+        author="Gemini Neko Cursors",
+    )
+    print("  Wrote 03_working.ani (12 frames @ 15fps)")
 
-    # 3. 04_busy.ani (16 frames, 4 jiffies = 15 fps)
-    b_svgs = [scale_about(svg_04_busy(i, 16), 32, 32) for i in range(16)]
-    b_imgs = render_svg_batch(b_svgs, "busy", cols_pairs=4)
-    b_cur_frames = []
+    # 4. 04_busy.ani (16 frames @ 15 fps)
+    b_svgs = [scale_about(svg_04_busy(i, 16), 32, 32, scale) for i in range(16)]
+    b_imgs = render_svg_batch(b_svgs, f"{preset_name}_busy", cols_pairs=4)
+    b_frames = []
     for i, img in enumerate(b_imgs):
-        img.save(os.path.join(PREVIEW_DIR, f"04_busy_f{i:02d}.png"))
-        b_cur_frames.append(encode_cur_bytes(downsample_multires(img), make_hotspots(32, 32)))
-    b_path = os.path.join(OUT_DIR, "04_busy.ani")
-    write_ani(b_path, b_cur_frames, jiffies=4, title="Gemini Busy", author="Gemini-chan Cursor Pack")
-    print(f"  Wrote {b_path} (16 frames @ 15fps)")
+        mr = downsample_multires(img, SIZES_ANI)
+        if export_web:
+            img.save(os.path.join(PREVIEW_DIR, f"04_busy_f{i:02d}.png"))
+            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"04_busy_f{i:02d}.png"))
+        b_frames.append(encode_cur_bytes(mr, make_hotspots(32, 32, SIZES_ANI)))
+    write_ani(
+        os.path.join(out_dir, "04_busy.ani"),
+        b_frames,
+        jiffies=4,
+        title="Gemini Busy",
+        author="Gemini Neko Cursors",
+    )
+    print("  Wrote 04_busy.ani (16 frames @ 15fps)")
 
-    # 4. 15_link.ani (10 frames, 5 jiffies = 12 fps)
-    l_svgs = [scale_about(svg_15_link(i, 10), 16, 4) for i in range(10)]
-    l_imgs = render_svg_batch(l_svgs, "link", cols_pairs=5)
-    l_cur_frames = []
+    # 5. 15_link.ani (10 frames @ 12 fps)
+    l_svgs = [scale_about(svg_15_link(i, 10), 16, 4, scale) for i in range(10)]
+    l_imgs = render_svg_batch(l_svgs, f"{preset_name}_link", cols_pairs=5)
+    l_frames = []
     for i, img in enumerate(l_imgs):
-        img.save(os.path.join(PREVIEW_DIR, f"15_link_f{i:02d}.png"))
-        l_cur_frames.append(encode_cur_bytes(downsample_multires(img), make_hotspots(16, 4)))
-    l_path = os.path.join(OUT_DIR, "15_link.ani")
-    write_ani(l_path, l_cur_frames, jiffies=5, title="Gemini Link", author="Gemini-chan Cursor Pack")
-    print(f"  Wrote {l_path} (10 frames @ 12fps)")
+        mr = downsample_multires(img, SIZES_ANI)
+        if export_web:
+            img.save(os.path.join(PREVIEW_DIR, f"15_link_f{i:02d}.png"))
+            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"15_link_f{i:02d}.png"))
+        l_frames.append(encode_cur_bytes(mr, make_hotspots(16, 4, SIZES_ANI)))
+    write_ani(
+        os.path.join(out_dir, "15_link.ani"),
+        l_frames,
+        jiffies=5,
+        title="Gemini Link",
+        author="Gemini Neko Cursors",
+    )
+    print("  Wrote 15_link.ani (10 frames @ 12fps)")
 
-    print("\nALL 17 CURSORS GENERATED SUCCESSFULLY!")
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build Gemini Neko Cursors (multi-res 4K HiDPI)")
+    parser.add_argument(
+        "--preset",
+        choices=["standard", "mini", "large", "all"],
+        default="all",
+        help="Preset size to generate (default: all)",
+    )
+    args = parser.parse_args()
+
+    targets = ["standard", "mini", "large"] if args.preset == "all" else [args.preset]
+    for p in targets:
+        sc, subdir = PRESETS[p]
+        generate_preset(p, sc, subdir, export_web=(p == "standard"))
+
+    print("\nALL REQUESTED PRESETS GENERATED SUCCESSFULLY!")
 
 
 if __name__ == "__main__":

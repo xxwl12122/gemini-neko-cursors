@@ -1,7 +1,7 @@
 """Spec-compliant Windows .cur and .ani binary encoder (uncompressed 32-bit BGRA DIB)."""
 
 import struct
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 import numpy as np
 from PIL import Image
 
@@ -116,12 +116,15 @@ def write_ani(
     path: str,
     cur_frames_bytes: List[bytes],
     jiffies: int = 4,
+    rates: Optional[List[int]] = None,
     title: str = "Gemini-chan Cursor",
     author: str = "Antigravity Design",
 ) -> None:
     """Write a spec-compliant Windows RIFF ACON .ani animated cursor file."""
     n = len(cur_frames_bytes)
     assert n >= 1, "ANI requires at least one frame"
+    if rates is not None:
+        assert len(rates) == n, f"rates length ({len(rates)}) must match frames ({n})"
 
     # INFO metadata
     inam = _riff_chunk(b"INAM", title.encode("ascii", errors="replace") + b"\x00")
@@ -144,11 +147,14 @@ def write_ani(
     )
     anih = _riff_chunk(b"anih", anih_data)
 
+    # Optional per-frame 'rate' chunk (1/60 sec jiffies per frame)
+    rate_chunk = _riff_chunk(b"rate", struct.pack(f"<{n}I", *rates)) if rates else b""
+
     # fram list containing individual 'icon' chunks
     icon_chunks = [_riff_chunk(b"icon", frame) for frame in cur_frames_bytes]
     fram_list = _riff_list(b"fram", icon_chunks)
 
-    body = b"ACON" + info_list + anih + fram_list
+    body = b"ACON" + info_list + anih + rate_chunk + fram_list
     riff = _riff_chunk(b"RIFF", body)
 
     with open(path, "wb") as f:

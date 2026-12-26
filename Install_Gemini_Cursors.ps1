@@ -1,24 +1,71 @@
-﻿# Gemini 娘 · 四角星猫耳 鼠标指针一键安装脚本 (Windows 11)
-# 用法：在 PowerShell 中运行 .\Install_Gemini_Cursors.ps1
-# 不会修改系统管理员目录，仅安装在当前用户目录并即时刷新生效。
+﻿# Gemini 娘 · 四角星猫耳 鼠标指针一键安装脚本 (Windows 11 / 10)
+# 支持交互式选择，也支持命令行参数：
+#   .\Install_Gemini_Cursors.ps1 -Size Mini|Standard|Large [-AnimatedNormal] [-NoPrompt]
+
+param(
+    [ValidateSet("Mini", "Standard", "Large")]
+    [string]$Size,
+    [switch]$AnimatedNormal,
+    [switch]$NoPrompt
+)
 
 $ErrorActionPreference = "Stop"
 
-$SourceDir = Join-Path $PSScriptRoot "cursors"
-$InstallDir = Join-Path $env:LOCALAPPDATA "GeminiChanCursors"
-$SchemeName = "Gemini-chan (四角星猫耳)"
+# 如果未传入参数且未禁止交互，显示中文选择菜单
+if (-not $Size -and -not $NoPrompt) {
+    Write-Host ""
+    Write-Host "=== Gemini Neko Cursors v1.1.0 安装向导 ===" -ForegroundColor Cyan
+    Write-Host "请选择指针尺寸预设：" -ForegroundColor Yellow
+    Write-Host "  [1] 迷你 (Mini / 0.68 比例，精致小巧)"
+    Write-Host "  [2] 标准 (Standard / 0.78 比例，推荐，贴近原生)"
+    Write-Host "  [3] 萌系大号 (Large / 0.95 比例，角色细节更醒目)"
+    $szChoice = Read-Host "输入数字 (默认 2)"
+    switch ($szChoice) {
+        "1" { $Size = "Mini" }
+        "3" { $Size = "Large" }
+        default { $Size = "Standard" }
+    }
 
+    Write-Host ""
+    Write-Host "请选择常规主指针样式：" -ForegroundColor Yellow
+    Write-Host "  [1] 动静结合（推荐：主指针静态省资源，加载/后台/链接为动态）"
+    Write-Host "  [2] 全动态彩蛋版（主指针每 2.8 秒四角星轻轻流光呼吸）"
+    $aniChoice = Read-Host "输入数字 (默认 1)"
+    if ($aniChoice -eq "2") {
+        $AnimatedNormal = $true
+    }
+    Write-Host ""
+}
+
+if (-not $Size) { $Size = "Standard" }
+
+$FolderMap = @{
+    "Mini"     = "cursors_mini"
+    "Standard" = "cursors"
+    "Large"    = "cursors_large"
+}
+
+$SourceDir = Join-Path $PSScriptRoot $FolderMap[$Size]
+if (-not (Test-Path $SourceDir)) {
+    # 兼容仅含 cursors 目录的情况
+    $SourceDir = Join-Path $PSScriptRoot "cursors"
+}
 if (-not (Test-Path $SourceDir)) {
     throw "找不到指针目录：$SourceDir"
 }
 
-Write-Host "正在复制指针文件到：$InstallDir" -ForegroundColor Cyan
+$InstallDir = Join-Path $env:LOCALAPPDATA "GeminiChanCursors"
+$SchemeName = "Gemini-chan (四角星猫耳)"
+
+Write-Host "正在安装 [$Size] 预设，复制指针文件到：$InstallDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 Copy-Item -Path (Join-Path $SourceDir "*") -Destination $InstallDir -Force
 
+$ArrowFile = if ($AnimatedNormal) { "01_normal_breathe.ani" } else { "01_normal.cur" }
+
 # 17 个 Windows 11 完整指针映射（顺序必须严格对应 Schemes 注册表值）
 $CursorMap = [ordered]@{
-    "Arrow"       = "01_normal.cur"
+    "Arrow"       = $ArrowFile
     "Help"        = "02_help.cur"
     "AppStarting" = "03_working.ani"
     "Wait"        = "04_busy.ani"
@@ -40,6 +87,12 @@ $CursorMap = [ordered]@{
 $CursorKey = "HKCU:\Control Panel\Cursors"
 $SchemesKey = "HKCU:\Control Panel\Cursors\Schemes"
 
+# 清理可能残留的旧第三方指针键
+if (Get-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue) {
+    Remove-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue
+    Write-Host "已清理残留的旧第三方指针键 (precisionhair)。" -ForegroundColor DarkGray
+}
+
 if (-not (Test-Path $SchemesKey)) {
     New-Item -Path $SchemesKey -Force | Out-Null
 }
@@ -59,7 +112,7 @@ Set-ItemProperty -Path $SchemesKey -Name $SchemeName -Value $SchemeValue -Type E
 Set-ItemProperty -Path $CursorKey -Name "(Default)" -Value $SchemeName
 Set-ItemProperty -Path $CursorKey -Name "Scheme Source" -Value 1 -Type DWord
 
-# 调用 SystemParametersInfoW(SPI_SETCURSORS = 0x0057) 让系统即时刷新鼠标指针
+# 调用 SystemParametersInfoW(SPI_SETCURSORS = 0x0057, fWinIni = SPIF_SENDCHANGE = 2) 让系统即时刷新
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
@@ -70,8 +123,9 @@ public static class CursorRefresher {
 "@
 
 $ok = [CursorRefresher]::SystemParametersInfoW(0x0057, 0, [IntPtr]::Zero, 2)
+$modeText = if ($AnimatedNormal) { "全动态呼吸主指针" } else { "动静结合（静态主指针）" }
 if ($ok) {
-    Write-Host "安装完成！已切换为「$SchemeName」，老大可以立即体验。" -ForegroundColor Green
+    Write-Host "安装完成！已切换为「$SchemeName」[$Size / $modeText]，老大可以立即体验。" -ForegroundColor Green
 } else {
     Write-Warning "注册表已更新，但即时刷新返回 false。可注销重新登录或在「鼠标设置」中点击应用。"
 }

@@ -1,4 +1,4 @@
-﻿# 一键恢复 Windows 11 默认鼠标指针
+﻿# 一键恢复 Windows 11 / 10 默认鼠标指针
 $ErrorActionPreference = "Stop"
 
 $CursorKey = "HKCU:\Control Panel\Cursors"
@@ -11,6 +11,9 @@ $CursorNames = @(
 
 foreach ($name in $CursorNames) {
     Set-ItemProperty -Path $CursorKey -Name $name -Value "" -Type ExpandString
+}
+if (Get-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue) {
+    Remove-ItemProperty -Path $CursorKey -Name "precisionhair" -ErrorAction SilentlyContinue
 }
 Set-ItemProperty -Path $CursorKey -Name "(Default)" -Value ""
 Set-ItemProperty -Path $CursorKey -Name "Scheme Source" -Value 0 -Type DWord

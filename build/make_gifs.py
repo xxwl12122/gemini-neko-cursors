@@ -10,7 +10,7 @@ DOCS_DIR = os.path.join(ROOT, "docs")
 os.makedirs(DOCS_DIR, exist_ok=True)
 
 
-def make_gif(pattern: str, out_name: str, duration_ms: int, size: int = 144, pad: int = 12) -> None:
+def make_gif(pattern: str, out_name: str, duration_ms=67, size: int = 144, pad: int = 12) -> None:
     files = sorted(glob.glob(os.path.join(PREVIEW_DIR, pattern)))
     if not files:
         raise FileNotFoundError(f"No frames matched {pattern}")
@@ -40,10 +40,11 @@ def make_gif(pattern: str, out_name: str, duration_ms: int, size: int = 144, pad
         loop=0,
         optimize=True,
     )
-    print(f"Saved {out_path} ({len(frames_rgb)} frames, {duration_ms}ms/frame, {os.path.getsize(out_path)/1024:.1f} KB)")
+    print(f"Saved {out_path} ({len(frames_rgb)} frames, {os.path.getsize(out_path)/1024:.1f} KB)")
 
 
 def main() -> None:
+    make_gif("01_normal_breathe_f*.png", "demo_normal_breathe.gif", duration_ms=[1500, 75, 75, 75, 75, 75, 75, 75])
     make_gif("03_working_f*.png", "demo_working.gif", duration_ms=67)
     make_gif("04_busy_f*.png", "demo_busy.gif", duration_ms=67)
     make_gif("15_link_f*.png", "demo_link.gif", duration_ms=83)

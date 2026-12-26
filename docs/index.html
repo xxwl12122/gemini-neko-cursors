@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Neko Cursors — 在线试玩 · Live Playground</title>
+  <link rel="icon" type="image/png" href="web_cursors/01_normal.png" />
+  <style>
+    :root {
+      --bg: #110f24;
+      --bg-grad: radial-gradient(circle at 18% 12%, rgba(138, 124, 255, 0.22), transparent 42%),
+                 radial-gradient(circle at 86% 24%, rgba(247, 163, 242, 0.16), transparent 40%),
+                 radial-gradient(circle at 50% 92%, rgba(124, 229, 255, 0.12), transparent 45%);
+      --card: rgba(29, 26, 56, 0.86);
+      --card-inner: #171430;
+      --border: rgba(136, 122, 214, 0.34);
+      --border-strong: rgba(229, 185, 105, 0.65);
+      --text: #f7f4ff;
+      --muted: #b8b1de;
+      --gold: #f0ca7b;
+      --iris: linear-gradient(120deg, #8ce0ff, #a69bff, #f7a3f2);
+      --shadow: 0 12px 34px rgba(5, 3, 18, 0.45);
+    }
+    html[data-theme="light"] {
+      --bg: #f5f3fc;
+      --bg-grad: radial-gradient(circle at 16% 12%, rgba(140, 224, 255, 0.28), transparent 42%),
+                 radial-gradient(circle at 86% 20%, rgba(247, 163, 242, 0.22), transparent 40%),
+                 radial-gradient(circle at 52% 95%, rgba(166, 155, 255, 0.18), transparent 44%);
+      --card: rgba(255, 255, 255, 0.90);
+      --card-inner: #efecfa;
+      --border: rgba(110, 96, 188, 0.24);
+      --border-strong: rgba(185, 134, 52, 0.55);
+      --text: #1c183c;
+      --muted: #5a5382;
+      --gold: #b87e22;
+      --shadow: 0 12px 28px rgba(38, 30, 86, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Hero */
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 26px 28px; border-radius: 20px;
+      background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: linear-gradient(90deg, #8ce0ff, #a69bff, #f7a3f2, #f0ca7b);
+    }
+    .hero-left { display: flex; align-items: center; gap: 18px; }
+    .hero-logo {
+      width: 68px; height: 68px; border-radius: 16px;
+      background: #1a1738; border: 2px solid rgba(240, 202, 123, 0.6);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .hero-logo img { width: 52px; height: 52px; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: 0.3px; }
+    .ver {
+      display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; vertical-align: middle;
+      background: var(--iris); color: #191538;
+    }
+    .subtitle { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card-inner); color: var(--text);
+      text-decoration: none; transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .btn.primary {
+      background: linear-gradient(125deg, #564eb5, #8d5bc7);
+      border-color: rgba(255, 240, 196, 0.5); color: #ffffff;
+    }
+    .btn.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(240, 202, 123, 0.22);
+    }
+
+    /* Section Headings */
+    h2 {
+      margin: 34px 0 14px; font-size: 19px; display: flex; align-items: center; gap: 9px;
+    }
+    h2 .hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+
+    /* Interactive Toolbar */
+    .mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-top: 18px; padding: 12px 16px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .mode-bar strong { color: var(--text); margin-right: 4px; }
+
+    /* Sandbox Grid */
+    .sandbox {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .panel h3 { margin: 0 0 8px; font-size: 15px; }
+    .panel p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    @media (max-width: 900px) {
+      .span-6, .span-4, .span-8 { grid-column: span 12; }
+    }
+
+    textarea.code-box {
+      width: 100%; height: 168px; resize: none;
+      border-radius: 12px; padding: 12px 14px;
+      border: 1px solid var(--border); background: var(--card-inner); color: var(--text);
+      font-family: "Cascadia Code", "Consolas", monospace; font-size: 13px; line-height: 1.55;
+      outline: none;
+    }
+    textarea.code-box:focus { border-color: var(--gold); }
+
+    .doodle-wrap { position: relative; }
+    canvas#doodle {
+      width: 100%; height: 168px; display: block; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card-inner); touch-action: none;
+    }
+    .mini-clear {
+      position: absolute; top: 8px; right: 8px;
+      padding: 4px 10px; font-size: 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+    }
+
+    .demo-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .chip {
+      padding: 10px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card-inner); color: var(--text); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px; user-select: none;
+    }
+    .chip.disabled-chip { opacity: 0.7; border-style: dashed; border-color: #e6396b; color: #ff8fb1; }
+    html[data-theme="light"] .chip.disabled-chip { color: #b81d50; }
+    .chip.help-chip { border-color: rgba(240, 202, 123, 0.55); }
+    .chip.pin-chip { border-color: rgba(140, 224, 255, 0.5); }
+    .chip.person-chip { border-color: rgba(200, 148, 255, 0.55); }
+
+    /* Resize & Move Test Box */
+    .resize-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .rz-cell {
+      height: 52px; border-radius: 10px; border: 1px dashed var(--border);
+      background: var(--card-inner); display: grid; place-items: center;
+      font-size: 12px; font-weight: 600; color: var(--muted); user-select: none;
+      transition: border-color 0.12s, color 0.12s;
+    }
+    .rz-cell:hover { border-color: var(--gold); color: var(--text); }
+
+    /* Full 18-Cursor Gallery */
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px;
+    }
+    .cur-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; text-align: center; box-shadow: var(--shadow);
+      transition: transform 0.14s, border-color 0.14s;
+      user-select: none;
+    }
+    .cur-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .cur-stage {
+      height: 82px; border-radius: 12px; background: var(--card-inner);
+      border: 1px solid var(--border); display: grid; place-items: center; margin-bottom: 10px;
+      position: relative;
+    }
+    .cur-stage img { width: 52px; height: 52px; image-rendering: auto; pointer-events: none; }
+    .badge {
+      position: absolute; top: 6px; right: 6px;
+      padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; color: #fff;
+      background: #4f72cb;
+    }
+    .badge.ani { background: #d14b96; }
+    .cur-cn { font-size: 14px; font-weight: 700; }
+    .cur-en { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .cur-meta { font-size: 10.5px; color: var(--gold); margin-top: 4px; font-family: "Consolas", monospace; }
+
+    footer {
+      margin-top: 42px; text-align: center; font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hero-left">
+        <div class="hero-logo">
+          <img src="web_cursors/01_normal.png" alt="Gemini Neko Cursors" />
+        </div>
+        <div>
+          <h1>✨ Gemini Neko Cursors <span class="ver">v1.1.0</span></h1>
+          <p class="subtitle">Gemini 娘四角星猫耳 Windows 11 指针套装 · 不用下载，直接在网页里滑动试玩全 18 枚指针！</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" id="themeBtn" type="button">🌙 切换浅色/深色</button>
+        <a class="btn" href="https://github.com/xxwl12122/gemini-neko-cursors" target="_blank" rel="noopener">⭐ GitHub 仓库</a>
+        <a class="btn primary" href="https://github.com/xxwl12122/gemini-neko-cursors/releases/latest" target="_blank" rel="noopener">⬇ 下载 v1.1.0</a>
+      </div>
+    </header>
+
+    <div class="mode-bar">
+      <strong>全局主指针模式：</strong>
+      <button class="btn active" id="modeStatic" type="button">静态常规 (01_normal.cur)</button>
+      <button class="btn" id="modeBreathe" type="button">✨ 呼吸动态彩蛋 (01_normal_breathe.ani)</button>
+      <button class="btn" id="modeSys" type="button">恢复浏览器默认</button>
+      <span id="statusText" style="margin-left:auto;font-size:12px;">当前：静态主指针</span>
+    </div>
+
+    <h2>🧪 交互体验区 <span class="hint">（把鼠标移到不同控件上试试手感）</span></h2>
+    <div class="sandbox">
+      <div class="panel span-6">
+        <h3>📝 文本选择 (<code>06_text.cur</code>) — 纤细棱星不挡标点</h3>
+        <p>试着把光标插在括号、分号或引号之间感受一下视野。</p>
+        <textarea class="code-box" spellcheck="false" data-cursor="06_text">const gemini = {
+  ears: "periwinkle & pink",
+  eyes: ["magenta-pink", "amber-gold"],
+  star: "✦ 4-point iridescent",
+  scale: 0.78, // Mini: 0.68 | Large: 0.95
+  ready: true
+};</textarea>
+      </div>
+
+      <div class="panel span-6">
+        <h3>✒️ 手写魔法笔 (<code>07_handwriting.cur</code>) — 按住涂鸦</h3>
+        <p>金尖热点锚定在左下笔尖，画一条虹彩星光轨迹吧。</p>
+        <div class="doodle-wrap">
+          <canvas id="doodle" width="520" height="168" data-cursor="07_handwriting"></canvas>
+          <button class="mini-clear" id="clearCanvas" type="button" data-cursor="15_link">清空画布</button>
+        </div>
+      </div>
+
+      <div class="panel span-6">
+        <h3>🖱️ 状态按钮与链接体验</h3>
+        <p>悬停体验动态链接、帮助问号、猫耳禁行、定位与联系人。</p>
+        <div class="demo-btns">
+          <a class="chip" href="#gallery" data-cursor="15_link">🔗 链接选择 (动态)</a>
+          <div class="chip help-chip" data-cursor="02_help">❓ 帮助选择</div>
+          <div class="chip disabled-chip" data-cursor="08_unavailable">⊘ 不可用状态</div>
+          <div class="chip pin-chip" data-cursor="16_pin">📍 位置选择</div>
+          <div class="chip person-chip" data-cursor="17_person">🐱 个人选择</div>
+          <div class="chip" data-cursor="03_working">⚙️ 后台运行 (动态)</div>
+          <div class="chip" data-cursor="04_busy">💫 忙/加载 (眨眼)</div>
+        </div>
+      </div>
+
+      <div class="panel span-6">
+        <h3>📐 缩放、移动、准星与候选</h3>
+        <p>悬停每个格子体验精确的中心或顶部热点。</p>
+        <div class="resize-grid">
+          <div class="rz-cell" data-cursor="09_size_ns">↕ 垂直缩放</div>
+          <div class="rz-cell" data-cursor="10_size_we">↔ 水平缩放</div>
+          <div class="rz-cell" data-cursor="13_move">✛ 四向移动</div>
+          <div class="rz-cell" data-cursor="11_size_nwse">⤡ 对角线 NW-SE</div>
+          <div class="rz-cell" data-cursor="12_size_nesw">⤢ 对角线 NE-SW</div>
+          <div class="rz-cell" data-cursor="05_precision">⌖ 精确准星</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="gallery">🎨 全 18 枚指针图鉴 <span class="hint">（悬停卡片即可预览真实鼠标指针与动画）</span></h2>
+    <div class="gallery" id="galleryGrid"></div>
+
+    <footer>
+      Gemini Neko Cursors v1.1.0 · MIT License · Made with ✦ for Windows 11 / 10<br/>
+      <a href="https://github.com/xxwl12122/gemini-neko-cursors" target="_blank" rel="noopener">GitHub Repo</a> ·
+      <a href="https://github.com/xxwl12122/gemini-neko-cursors/releases/latest" target="_blank" rel="noopener">Download Releases</a>
+    </footer>
+  </div>
+
+  <script>
+    // Exact 48px hotspots = round(hx64 * 48 / 64)
+    const CURSORS = [
+      { id: "01_normal", cn: "常规选择", en: "Normal Select", type: "cur", hx: 3, hy: 3 },
+      { id: "01_normal_breathe", cn: "呼吸常规 (彩蛋)", en: "Normal Breathe", type: "ani", hx: 3, hy: 3, frames: 8, rates: [1500, 75, 75, 75, 75, 75, 75, 75] },
+      { id: "02_help", cn: "帮助选择", en: "Help Select", type: "cur", hx: 3, hy: 3 },
+      { id: "03_working", cn: "后台运行", en: "Working in BG", type: "ani", hx: 3, hy: 3, frames: 12, interval: 67 },
+      { id: "04_busy", cn: "忙 / 加载中", en: "Busy / Wait", type: "ani", hx: 24, hy: 24, frames: 16, interval: 67 },
+      { id: "05_precision", cn: "精确选择", en: "Precision", type: "cur", hx: 24, hy: 24 },
+      { id: "06_text", cn: "文本选择", en: "Text Select", type: "cur", hx: 24, hy: 24 },
+      { id: "07_handwriting", cn: "手写", en: "Handwriting", type: "cur", hx: 5, hy: 44 },
+      { id: "08_unavailable", cn: "不可用", en: "Unavailable", type: "cur", hx: 24, hy: 24 },
+      { id: "09_size_ns", cn: "垂直调整", en: "Resize N-S", type: "cur", hx: 24, hy: 24 },
+      { id: "10_size_we", cn: "水平调整", en: "Resize W-E", type: "cur", hx: 24, hy: 24 },
+      { id: "11_size_nwse", cn: "沿对角线 1", en: "Resize NW-SE", type: "cur", hx: 24, hy: 24 },
+      { id: "12_size_nesw", cn: "沿对角线 2", en: "Resize NE-SW", type: "cur", hx: 24, hy: 24 },
+      { id: "13_move", cn: "移动", en: "Move", type: "cur", hx: 24, hy: 24 },
+      { id: "14_alternate", cn: "候选选择", en: "Alternate", type: "cur", hx: 24, hy: 3 },
+      { id: "15_link", cn: "链接选择", en: "Link Select", type: "ani", hx: 12, hy: 3, frames: 10, interval: 83 },
+      { id: "16_pin", cn: "位置选择", en: "Location / Pin", type: "cur", hx: 12, hy: 3 },
+      { id: "17_person", cn: "个人选择", en: "Person Select", type: "cur", hx: 12, hy: 3 },
+    ];
+
+    const byId = Object.fromEntries(CURSORS.map(c => [c.id, c]));
+
+    function frameUrl(c, idx = 0) {
+      if (c.type === "ani") {
+        return `web_cursors/${c.id}_f${String(idx).padStart(2, "0")}.png`;
+      }
+      return `web_cursors/${c.id}.png`;
+    }
+
+    // Preload all cursor frames so hover switching is instantaneous
+    CURSORS.forEach(c => {
+      const count = c.type === "ani" ? c.frames : 1;
+      for (let i = 0; i < count; i++) {
+        const img = new Image();
+        img.src = frameUrl(c, i);
+      }
+    });
+
+    // Build gallery cards
+    const grid = document.getElementById("galleryGrid");
+    const cardImgs = {};
+    CURSORS.forEach(c => {
+      const card = document.createElement("div");
+      card.className = "cur-card";
+      card.dataset.cursor = c.id;
+      card.innerHTML = `
+        <div class="cur-stage">
+          <span class="badge ${c.type === "ani" ? "ani" : ""}">${c.type.toUpperCase()}</span>
+          <img src="${frameUrl(c, 0)}" alt="${c.en}" />
+        </div>
+        <div class="cur-cn">${c.cn}</div>
+        <div class="cur-en">${c.en}</div>
+        <div class="cur-meta">${c.id}.${c.type}</div>
+      `;
+      cardImgs[c.id] = card.querySelector("img");
+      grid.appendChild(card);
+    });
+
+    // Animation engine for live preview thumbnails & active hovered cursor
+    const aniState = {};
+    let globalMode = "static"; // "static" | "breathe" | "sys"
+    let hoveredCursorId = null;
+
+    function applyCursor(el, c, idx = 0) {
+      if (!c) { el.style.cursor = ""; return; }
+      el.style.cursor = `url("${frameUrl(c, idx)}") ${c.hx} ${c.hy}, auto`;
+    }
+
+    function updateGlobalCursor() {
+      if (globalMode === "sys") {
+        document.body.style.cursor = "";
+      } else if (globalMode === "static") {
+        applyCursor(document.body, byId["01_normal"], 0);
+      } else if (globalMode === "breathe") {
+        const st = aniState["01_normal_breathe"];
+        applyCursor(document.body, byId["01_normal_breathe"], st ? st.idx : 0);
+      }
+    }
+
+    // Start independent animation loops for each .ani cursor
+    CURSORS.filter(c => c.type === "ani").forEach(c => {
+      aniState[c.id] = { idx: 0 };
+      const tick = () => {
+        const st = aniState[c.id];
+        const img = cardImgs[c.id];
+        if (img) img.src = frameUrl(c, st.idx);
+
+        // Update hovered elements using this animated cursor
+        if (hoveredCursorId === c.id) {
+          document.querySelectorAll(`[data-cursor="${c.id}"]:hover`).forEach(el => applyCursor(el, c, st.idx));
+        }
+        if (c.id === "01_normal_breathe" && globalMode === "breathe") {
+          applyCursor(document.body, c, st.idx);
+        }
+
+        const wait = c.rates ? c.rates[st.idx] : c.interval;
+        st.idx = (st.idx + 1) % c.frames;
+        setTimeout(tick, wait);
+      };
+      tick();
+    });
+
+    // Bind static/animated cursors to all [data-cursor] elements
+    document.querySelectorAll("[data-cursor]").forEach(el => {
+      const id = el.dataset.cursor;
+      const c = byId[id];
+      if (!c) return;
+      applyCursor(el, c, 0);
+      el.addEventListener("mouseenter", () => { hoveredCursorId = id; applyCursor(el, c, aniState[id] ? aniState[id].idx : 0); });
+      el.addEventListener("mouseleave", () => { if (hoveredCursorId === id) hoveredCursorId = null; });
+    });
+
+    // Global mode buttons
+    const modeStatic = document.getElementById("modeStatic");
+    const modeBreathe = document.getElementById("modeBreathe");
+    const modeSys = document.getElementById("modeSys");
+    const statusText = document.getElementById("statusText");
+    function setMode(m, label) {
+      globalMode = m;
+      [modeStatic, modeBreathe, modeSys].forEach(b => b.classList.remove("active"));
+      if (m === "static") modeStatic.classList.add("active");
+      if (m === "breathe") modeBreathe.classList.add("active");
+      if (m === "sys") modeSys.classList.add("active");
+      statusText.textContent = label;
+      updateGlobalCursor();
+    }
+    modeStatic.addEventListener("click", () => setMode("static", "当前：静态主指针"));
+    modeBreathe.addEventListener("click", () => setMode("breathe", "当前：四角星呼吸动态主指针（静停后轻闪）"));
+    modeSys.addEventListener("click", () => setMode("sys", "当前：浏览器默认指针"));
+    updateGlobalCursor();
+
+    // Theme toggle
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    });
+
+    // Interactive Doodle Canvas for 07_handwriting
+    const canvas = document.getElementById("doodle");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    let hue = 195;
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (canvas.width / r.width),
+        y: (e.clientY - r.top) * (canvas.height / r.height),
+      };
+    }
+    canvas.addEventListener("pointerdown", e => {
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!drawing) return;
+      const p = getPos(e);
+      hue = (hue + 2.2) % 360;
+      ctx.strokeStyle = `hsl(${190 + Math.sin(hue * Math.PI / 180) * 65 + 45}, 92%, 75%)`;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    });
+    const endDraw = () => { drawing = false; ctx.beginPath(); };
+    canvas.addEventListener("pointerup", endDraw);
+    canvas.addEventListener("pointercancel", endDraw);
+    document.getElementById("clearCanvas").addEventListener("click", () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+  </script>
+</body>
+</html>

@@ -2,15 +2,17 @@
 
 # ✨ Gemini Neko Cursors
 
-**Gemini 娘 · 四角星猫耳 Windows 11 全 17 状态高分屏鼠标指针套装**
+**Gemini 娘 · 四角星猫耳 Windows 11 全 17 状态 4K 高分屏鼠标指针套装**
 
-*Starlight Catgirl · 14 Static `.cur` + 3 Animated `.ani` · 32 / 48 / 64px HiDPI*
+*Starlight Catgirl · 14 Static `.cur` + 4 Animated `.ani` (Incl. Optional Breathing Arrow) · 32–128px HiDPI*
 
+[![Live Playground](https://img.shields.io/badge/🎮%20Live%20Playground-在线试玩-ff7eb6?style=flat-square)](https://xxwl12122.github.io/gemini-neko-cursors/)
 ![Windows 11](https://img.shields.io/badge/Windows-11%20%2F%2010-0078D4?style=flat-square&logo=windows)
-![Cursors](https://img.shields.io/badge/Cursors-17%20Complete%20Set-7C69EF?style=flat-square)
-![Resolution](https://img.shields.io/badge/Resolution-32%20%2F%2048%20%2F%2064px-E5B969?style=flat-square)
-![Scale](https://img.shields.io/badge/Visual%20Scale-0.78-C894FF?style=flat-square)
+![4K HiDPI](https://img.shields.io/badge/HiDPI-32~128px%204K-E5B969?style=flat-square)
+![Presets](https://img.shields.io/badge/Size%20Presets-Mini%20%7C%20Standard%20%7C%20Large-C894FF?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-44CC88?style=flat-square)
+
+**[🚀 点此进入在线试玩页（无需下载，网页内直接体验）](https://xxwl12122.github.io/gemini-neko-cursors/)**
 
 <br/>
 
@@ -20,13 +22,14 @@
 
 ---
 
-## 🌟 特色亮点
+## 🌟 v1.1.0 核心亮点
 
-- **全 17 状态完整适配**：不仅包含经典 15 个系统状态，还补齐了 Windows 10/11 新增的 **`位置选择 (Pin)`** 与 **`个人选择 (Person)`** 扩展指针，控制面板列表不再留白。
-- **混合流精致美学**：以深蓝金边（`#24224F` + 香槟金）、虹彩四角星徽记与蓝紫猫耳猫尾构建高频日常指针；在加载动画与个人选择状态融入红金异瞳 Q 版表情，可爱且不挡视线。
-- **深浅双主题高对比**：所有指针均配备珍珠白外轮廓 + 深蓝靛描边，无论纯黑终端、代码编辑器还是浅色浏览器页面都能清晰锐利地辨认。
-- **高分屏多分辨率无损封装**：每枚 `.cur` / `.ani` 均内含 `32×32`、`48×48`、`64×64` 无压缩 32 位 BGRA DIB 位图，热点坐标经 Windows `LoadCursorFromFileW` 与 `GetIconInfo` API 逐一校验。
-- **自然手感比例 (`0.78`)**：围绕精确热点等比缩放，贴近 Windows 原生指针视觉尺寸，免管理员一键即时生效。
+- **🎮 在线交互试玩页**：支持直接通过 [GitHub Pages](https://xxwl12122.github.io/gemini-neko-cursors/) 体验全 18 枚指针（含可涂鸦魔法笔画布、代码文本框、动态按钮与缩放区）。
+- **🖥️ 4K 超清多分辨率**：静态 `.cur` 内置 **`32 / 48 / 64 / 96 / 128px`** 五档位图，动态 `.ani` 内置 **`32 / 48 / 64 / 96px`** 四档位图，4K 屏和系统指针放大功能下依旧锐利如矢量。
+- **📏 三套尺寸预设自由选**：安装包内置 **迷你 `0.68`（`cursors_mini/`）**、**标准 `0.78`（`cursors/`，推荐）**、**萌系大号 `0.95`（`cursors_large/`）**，安装向导一键切换。
+- **✨ 可选「轻呼吸动态主指针」**：额外提供彩蛋版 `01_normal_breathe.ani`（RIFF 自定义 `rate` 帧率块），平时稳静不晃眼，每 ~2.8 秒箭身中央的四角星轻轻流光一闪。
+- **🖱️ 双击即装免折腾**：新增 `Install.bat` / `Restore_Default.bat` 双击启动器，自动清理残留旧指针键（如 `precisionhair`），无需管理员权限即时生效。
+- **全 17 状态完整覆盖**：补齐 Windows 10/11 扩展的 **`位置选择 (Pin)`** 与 **`个人选择 (Person)`**，全部 **54 枚**文件均通过 Windows `LoadCursorFromFileW` 与 `GetIconInfo` 热点校验。
 
 ---
 
@@ -34,10 +37,10 @@
 
 <div align="center">
 
-| 后台运行 (`03_working.ani`) | 忙 / 加载中 (`04_busy.ani`) | 链接选择 (`15_link.ani`) |
-| :---: | :---: | :---: |
-| <img src="docs/demo_working.gif" width="144" alt="Working animated cursor"/> | <img src="docs/demo_busy.gif" width="144" alt="Busy animated cursor"/> | <img src="docs/demo_link.gif" width="144" alt="Link animated cursor"/> |
-| 12 帧 / 15 fps<br/>旋转四角星 + 摇晃蓬松猫尾 | 16 帧 / 15 fps<br/>提亮异瞳 + 自然眨眼 & 猫耳轻抖 | 10 帧 / 12 fps<br/>摇动猫尾 + 闪烁四角星缎带结 |
+| 呼吸常规彩蛋 (`01_normal_breathe.ani`) | 后台运行 (`03_working.ani`) | 忙 / 加载中 (`04_busy.ani`) | 链接选择 (`15_link.ani`) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/demo_normal_breathe.gif" width="136" alt="Breathing normal cursor"/> | <img src="docs/demo_working.gif" width="136" alt="Working animated cursor"/> | <img src="docs/demo_busy.gif" width="136" alt="Busy animated cursor"/> | <img src="docs/demo_link.gif" width="136" alt="Link animated cursor"/> |
+| 8 帧（自定义 `rate`）<br/>静停后四角星轻闪呼吸 | 12 帧 / 15 fps<br/>旋转四角星 + 摇晃猫尾 | 16 帧 / 15 fps<br/>提亮异瞳 + 眨眼 & 猫耳轻抖 | 10 帧 / 12 fps<br/>摇动猫尾 + 四角星缎带结 |
 
 </div>
 
@@ -57,24 +60,34 @@
 
 ## 🚀 快速安装
 
-### 方式一：PowerShell 一键安装（推荐，免管理员权限）
+### 方式一：双击安装（最推荐，小白友好）
 
-1. 前往 [**Releases**](../../releases) 下载最新的 `Gemini-Neko-Cursors-v1.0.0.zip` 并解压（或直接 `git clone` 本仓库）。
-2. 在解压目录打开 PowerShell，执行：
+1. 前往 [**Releases**](../../releases) 下载最新的 `Gemini-Neko-Cursors-v1.1.0.zip` 并解压。
+2. 双击运行 **`Install.bat`**，按提示选择：
+   - 尺寸预设：`[1] 迷你 0.68` / `[2] 标准 0.78（推荐）` / `[3] 萌系大号 0.95`
+   - 主指针样式：`[1] 动静结合（推荐）` / `[2] 全动态呼吸主指针（彩蛋版）`
+3. 安装完成后**即时生效**，无需重启电脑，也无需管理员权限。
+
+### 方式二：PowerShell 命令行安装
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+# 交互向导
 .\Install_Gemini_Cursors.ps1
+
+# 或直接指定参数静默安装（例如：大号 + 呼吸动态主指针）
+.\Install_Gemini_Cursors.ps1 -Size Large -AnimatedNormal -NoPrompt
 ```
 
-脚本会自动将指针复制到 `%LOCALAPPDATA%\GeminiChanCursors`，注册为方案 `Gemini-chan (四角星猫耳)`，并调用 `SystemParametersInfoW` **即时生效**，无需重启。
-
-### 方式二：传统右键 INF 安装
+### 方式三：传统右键 INF 安装
 
 1. 右键点击 [`Install.inf`](./Install.inf) → 选择「**安装**」（需要管理员权限写入 `C:\Windows\Cursors\GeminiChan`）。
-2. 打开 `控制面板 → 鼠标 → 指针`，在方案下拉列表中选择 `Gemini-chan (Star Catgirl)` 并点击「应用」。
+2. 打开 `控制面板 → 鼠标 → 指针`，选择方案 `Gemini-chan (Star Catgirl)` 并点击「应用」。
 
 ### ↩️ 一键恢复默认指针
+
+双击运行 **`Restore_Default.bat`**，或在 PowerShell 执行：
 
 ```powershell
 .\Restore_Default_Cursors.ps1
@@ -84,39 +97,38 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ---
 
-## 📋 17 指针完整清单
+## 📋 指针完整清单（每套预设共 18 个文件）
 
 | 文件名 | 系统状态 | 类型 | 热点 (64px) | 设计亮点 |
 | --- | --- | --- | --- | --- |
-| `01_normal.cur` | 常规选择 | `.cur` | `(4, 4)` | 深蓝金边星芒箭头 + 迷你猫耳 + 金色星链小坠饰 |
-| `02_help.cur` | 帮助选择 | `.cur` | `(4, 4)` | 紧凑主指针 + 高对比香槟金猫耳问号 & 四角星点 |
-| `03_working.ani` | 后台运行 | `.ani` (12帧/15fps) | `(4, 4)` | 主指针 + 旋转四角星光环 + 摇晃蓬松猫尾 |
-| `04_busy.ani` | 忙 / 加载中 | `.ani` (16帧/15fps) | `(32, 32)` | Q版提亮异瞳 + 自然眨眼/猫耳轻抖 + 摇尾 & 四星环绕 |
-| `05_precision.cur` | 精确选择 | `.cur` | `(32, 32)` | 星象十字准星 + 中心发光星核 |
-| `06_text.cur` | 文本选择 | `.cur` | `(32, 32)` | 猫耳衬线纤细工字标 + 收窄棱星装饰（不挡视线） |
-| `07_handwriting.cur` | 手写 | `.cur` | `(6, 58)` | 金尖魔法星辰触控笔 + 四角星笔尾 |
-| `08_unavailable.cur` | 不可用 | `.cur` | `(32, 32)` | 纯粹深蓝金边 + 蓝紫猫耳 + 玫红警示斜杠禁行标 |
-| `09_size_ns.cur` | 垂直调整 | `.cur` | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
-| `10_size_we.cur` | 水平调整 | `.cur` | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
-| `11_size_nwse.cur` | 沿对角线调整 1 | `.cur` | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
-| `12_size_nesw.cur` | 沿对角线调整 2 | `.cur` | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
-| `13_move.cur` | 移动 | `.cur` | `(32, 32)` | 四向星盘罗盘箭头 + 中心四角星 |
-| `14_alternate.cur` | 候选选择 | `.cur` | `(32, 4)` | 竖向星矛指针 + 护手猫耳 |
-| `15_link.ani` | 链接选择 | `.ani` (10帧/12fps) | `(16, 4)` | 蓝金袖口白手套 + 摇动猫尾 + 闪烁四角星缎带结 |
-| `16_pin.cur` | 位置选择 | `.cur` | `(16, 4)` | 蓝金手套指尖 + 深蓝金边四角星定位图钉 |
-| `17_person.cur` | 个人选择 | `.cur` | `(16, 4)` | 蓝金手套指尖 + 猫耳金框 Q版星眼联系人徽章 |
+| `01_normal.cur` | 常规选择（默认） | `.cur` (5档) | `(4, 4)` | 深蓝金边星芒箭头 + 迷你猫耳 + 金色星链小坠饰 |
+| `01_normal_breathe.ani` | 常规选择（彩蛋） | `.ani` (8帧) | `(4, 4)` | 稳静无抖动，每 ~2.8 秒四角星轻轻流光一闪 |
+| `02_help.cur` | 帮助选择 | `.cur` (5档) | `(4, 4)` | 紧凑主指针 + 高对比香槟金猫耳问号 & 四角星点 |
+| `03_working.ani` | 后台运行 | `.ani` (12帧) | `(4, 4)` | 主指针 + 旋转四角星光环 + 摇晃蓬松猫尾 |
+| `04_busy.ani` | 忙 / 加载中 | `.ani` (16帧) | `(32, 32)` | Q版提亮异瞳 + 自然眨眼/猫耳轻抖 + 摇尾 & 四星环绕 |
+| `05_precision.cur` | 精确选择 | `.cur` (5档) | `(32, 32)` | 星象十字准星 + 中心发光星核 |
+| `06_text.cur` | 文本选择 | `.cur` (5档) | `(32, 32)` | 猫耳衬线纤细工字标 + 收窄棱星装饰（不挡视线） |
+| `07_handwriting.cur` | 手写 | `.cur` (5档) | `(6, 58)` | 金尖魔法星辰触控笔 + 四角星笔尾 |
+| `08_unavailable.cur` | 不可用 | `.cur` (5档) | `(32, 32)` | 纯粹深蓝金边 + 蓝紫猫耳 + 玫红警示斜杠禁行标 |
+| `09_size_ns.cur` | 垂直调整 | `.cur` (5档) | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
+| `10_size_we.cur` | 水平调整 | `.cur` (5档) | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
+| `11_size_nwse.cur` | 沿对角线调整 1 | `.cur` (5档) | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
+| `12_size_nesw.cur` | 沿对角线调整 2 | `.cur` (5档) | `(32, 32)` | 蓝金星矛双向箭头 + 中心四角星 |
+| `13_move.cur` | 移动 | `.cur` (5档) | `(32, 32)` | 四向星盘罗盘箭头 + 中心四角星 |
+| `14_alternate.cur` | 候选选择 | `.cur` (5档) | `(32, 4)` | 竖向星矛指针 + 护手猫耳 |
+| `15_link.ani` | 链接选择 | `.ani` (10帧) | `(16, 4)` | 蓝金袖口白手套 + 摇动猫尾 + 闪烁四角星缎带结 |
+| `16_pin.cur` | 位置选择 | `.cur` (5档) | `(16, 4)` | 蓝金手套指尖 + 深蓝金边四角星定位图钉 |
+| `17_person.cur` | 个人选择 | `.cur` (5档) | `(16, 4)` | 蓝金手套指尖 + 猫耳金框 Q版星眼联系人徽章 |
 
 ---
 
 ## 🛠️ 自定义大小与重新构建
 
-如果你想微调指针大小（例如改得更小 `0.70` 或更大 `0.88`），只需修改 [`build/generate_cursors.py`](./build/generate_cursors.py) 中的 `VISUAL_SCALE`（默认 `0.78`），然后运行：
-
 ```powershell
 # 环境需求：Python 3 + Pillow + numpy + scipy + Google Chrome
-python build/generate_cursors.py
-python build/verify_cursors.py
-.\Install_Gemini_Cursors.ps1
+python build/generate_cursors.py --preset all   # 可选 standard / mini / large / all
+python build/verify_cursors.py                  # Windows 原生 API 校验全部 54 个文件
+python build/make_gifs.py                       # 重新生成 README 动图
 ```
 
 ---
