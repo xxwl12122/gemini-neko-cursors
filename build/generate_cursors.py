@@ -52,9 +52,12 @@ SIZES_ANI = [32, 48, 64, 96]
 VISUAL_SCALE = 0.78
 
 PRESETS = {
-    "standard": (0.78, "cursors"),
-    "mini": (0.68, "cursors_mini"),
-    "large": (0.95, "cursors_large"),
+    "standard": ("navy", 0.78, "cursors"),
+    "mini": ("navy", 0.68, "cursors_mini"),
+    "large": ("navy", 0.95, "cursors_large"),
+    "pink": ("pink", 0.78, "cursors_pink"),
+    "pink_mini": ("pink", 0.68, "cursors_pink_mini"),
+    "pink_large": ("pink", 0.95, "cursors_pink_large"),
 }
 
 
@@ -76,6 +79,7 @@ ASSETS = {
     "no": img_data_uri("chibi_no.png"),
     "curious": img_data_uri("chibi_curious.png"),
     "tail": img_data_uri("cat_tail.png"),
+    "tail_pink": img_data_uri("cat_tail_pink.png"),
     "busy_happy_idle": img_data_uri("busy_happy_idle.png"),
     "busy_happy_ear_out": img_data_uri("busy_happy_ear_out.png"),
     "busy_happy_ear_L": img_data_uri("busy_happy_ear_L.png"),
@@ -798,7 +802,63 @@ def svg_17_person() -> str:
 # Headless Chrome White + Black Difference Matting Batch Renderer
 # ==============================================================================
 
-def render_svg_batch(svg_contents: List[str], batch_name: str, cols_pairs: int = 5) -> List[Image.Image]:
+# Sakura Pink-White theme SVG <defs> override (used when theme="pink")
+PINK_DEFS = SHARED_DEFS
+for _old, _new in [
+    ('stop-color="#4A4596"', 'stop-color="#FFFFFF"'),
+    ('stop-color="#282558"', 'stop-color="#FFE4F2"'),
+    ('stop-color="#171436"', 'stop-color="#FFAFD7"'),
+    ('stop-color="#6963BD"', 'stop-color="#FFF2F8"'),
+    ('stop-color="#2D2963"', 'stop-color="#FFC7E4"'),
+    ('stop-color="#2A265C"', 'stop-color="#F7BCD9"'),
+    ('stop-color="#13102E"', 'stop-color="#D985B4"'),
+    ('stop-color="#FFF5CC"', 'stop-color="#FFF8EB"'),
+    ('stop-color="#F0CA7B"', 'stop-color="#F7C79E"'),
+    ('stop-color="#C99646"', 'stop-color="#D6878B"'),
+    ('stop-color="#8C5E26"', 'stop-color="#A65363"'),
+    ('stop-color="#FFF6D1"', 'stop-color="#FFF8EC"'),
+    ('stop-color="#E5B969"', 'stop-color="#F2BD98"'),
+    ('stop-color="#9A6B2F"', 'stop-color="#BA6A77"'),
+    ('stop-color="#8B8BE8"', 'stop-color="#FFD0E6"'),
+    ('stop-color="#AB94F2"', 'stop-color="#FFA9D3"'),
+    ('stop-color="#D89BF2"', 'stop-color="#FFE2F0"'),
+    ('stop-color="#FFC2DA"', 'stop-color="#FFF2F7"'),
+    ('stop-color="#FFEAF2"', 'stop-color="#FFFFFF"'),
+    ('stop-color="#7CE5FF"', 'stop-color="#FF9ED6"'),
+    ('stop-color="#96A1FF"', 'stop-color="#FFD6EC"'),
+    ('stop-color="#D694FF"', 'stop-color="#C9B0FF"'),
+    ('stop-color="#FFA3DF"', 'stop-color="#96EBFF"'),
+    ('stop-color="#F1ECFF"', 'stop-color="#FFF5FA"'),
+    ('stop-color="#D3C8F2"', 'stop-color="#F7D2E6"'),
+    ('flood-color="#141030"', 'flood-color="#5A214B"'),
+]:
+    PINK_DEFS = PINK_DEFS.replace(_old, _new)
+
+
+def apply_pink_theme(inner: str) -> str:
+    """Recolor inline SVG tokens into Sakura Pink-White with rich plum-rose outline for high contrast."""
+    replacements = [
+        ("#1A173B", "#5A214B"),
+        ("#4F4B9E", "#FFF7FB"),
+        ("#231F52", "#F7BEDA"),
+        ("#4C479C", "#FFFFFF"),
+        ("#4E49A1", "#FFF4FA"),
+        ("#524CA8", "#FFFFFF"),
+        ("#1C1940", "#FFE9F4"),
+        ("#2A2454", "#FFE9F4"),
+        ("#2A265A", "#FFE9F4"),
+        ("#9B8FD1", "#C482A8"),
+        ("#C5BBE8", "#E6B3CF"),
+        ("rgba(34,29,74,0.72)", "rgba(255,232,244,0.88)"),
+        (ASSETS["tail"], ASSETS["tail_pink"]),
+    ]
+    out = inner
+    for old, new in replacements:
+        out = out.replace(old, new)
+    return out
+
+
+def render_svg_batch(svg_contents: List[str], batch_name: str, cols_pairs: int = 5, theme: str = "navy") -> List[Image.Image]:
     """Render a list of 256x256 SVG inner bodies via White+Black difference matting.
     Returns exact anti-aliased RGBA PIL Images (256x256 each).
     """
@@ -806,12 +866,14 @@ def render_svg_batch(svg_contents: List[str], batch_name: str, cols_pairs: int =
     rows = math.ceil(n / cols_pairs)
     total_w = cols_pairs * 2 * CELL
     total_h = rows * CELL
+    defs = PINK_DEFS if theme == "pink" else SHARED_DEFS
 
     cells_html = []
-    for inner in svg_contents:
+    for raw_inner in svg_contents:
+        inner = apply_pink_theme(raw_inner) if theme == "pink" else raw_inner
         svg_tag = (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{CELL}" height="{CELL}" '
-            f'viewBox="0 0 {CELL} {CELL}">{SHARED_DEFS}{inner}</svg>'
+            f'viewBox="0 0 {CELL} {CELL}">{defs}{inner}</svg>'
         )
         cells_html.append(f'<div class="cell white">{svg_tag}</div>')
         cells_html.append(f'<div class="cell black">{svg_tag}</div>')
@@ -937,10 +999,15 @@ def make_hotspots(hx64: int, hy64: int, sizes: List[int]) -> Dict[int, Tuple[int
     return {sz: (round(hx64 * sz / 64.0), round(hy64 * sz / 64.0)) for sz in sizes}
 
 
-def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web: bool = False) -> None:
+def generate_preset(preset_name: str, theme: str, scale: float, out_subdir: str, export_web: bool = False) -> None:
     out_dir = os.path.join(ROOT, out_subdir)
     os.makedirs(out_dir, exist_ok=True)
-    print(f"\n=== Generating preset '{preset_name}' (scale={scale:.2f}) -> {out_subdir}/ ===")
+    preview_dir = os.path.join(ROOT, "build", "frames_preview_pink" if theme == "pink" else "frames_preview")
+    web_dir = os.path.join(ROOT, "docs", "web_cursors_pink" if theme == "pink" else "web_cursors")
+    if export_web:
+        os.makedirs(preview_dir, exist_ok=True)
+        os.makedirs(web_dir, exist_ok=True)
+    print(f"\n=== Generating preset '{preset_name}' (theme={theme}, scale={scale:.2f}) -> {out_subdir}/ ===")
 
     # 1. Static 14 cursors batch (32/48/64/96/128px 4K HiDPI)
     static_defs = [
@@ -963,12 +1030,13 @@ def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web:
         [scale_about(d[3], d[1], d[2], scale) for d in static_defs],
         f"{preset_name}_static",
         cols_pairs=4,
+        theme=theme,
     )
     for (name, hx, hy, _), img in zip(static_defs, static_imgs):
         frames = downsample_multires(img, SIZES_CUR)
         if export_web:
-            img.save(os.path.join(PREVIEW_DIR, f"{name}.png"))
-            frames[48].save(os.path.join(WEB_CURSORS_DIR, f"{name}.png"))
+            img.save(os.path.join(preview_dir, f"{name}.png"))
+            frames[48].save(os.path.join(web_dir, f"{name}.png"))
         out_path = os.path.join(out_dir, f"{name}.cur")
         write_cur(out_path, frames, make_hotspots(hx, hy, SIZES_CUR))
         print(f"  Wrote {name}.cur (5 sizes: {SIZES_CUR})")
@@ -976,13 +1044,13 @@ def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web:
     # 2. 01_normal_breathe.ani (8 frames, custom rate chunk: calm 140 jiffies hold + 7x 4-jiffy shimmer)
     nb_rates = [140, 4, 4, 4, 4, 4, 4, 4]
     nb_svgs = [scale_about(svg_01_normal_breathe(i, 8), 4, 4, scale) for i in range(8)]
-    nb_imgs = render_svg_batch(nb_svgs, f"{preset_name}_breathe", cols_pairs=4)
+    nb_imgs = render_svg_batch(nb_svgs, f"{preset_name}_breathe", cols_pairs=4, theme=theme)
     nb_frames = []
     for i, img in enumerate(nb_imgs):
         mr = downsample_multires(img, SIZES_ANI)
         if export_web:
-            img.save(os.path.join(PREVIEW_DIR, f"01_normal_breathe_f{i:02d}.png"))
-            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"01_normal_breathe_f{i:02d}.png"))
+            img.save(os.path.join(preview_dir, f"01_normal_breathe_f{i:02d}.png"))
+            mr[48].save(os.path.join(web_dir, f"01_normal_breathe_f{i:02d}.png"))
         nb_frames.append(encode_cur_bytes(mr, make_hotspots(4, 4, SIZES_ANI)))
     write_ani(
         os.path.join(out_dir, "01_normal_breathe.ani"),
@@ -996,13 +1064,13 @@ def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web:
 
     # 3. 03_working.ani (12 frames @ 15 fps)
     w_svgs = [scale_about(svg_03_working(i, 12), 4, 4, scale) for i in range(12)]
-    w_imgs = render_svg_batch(w_svgs, f"{preset_name}_working", cols_pairs=4)
+    w_imgs = render_svg_batch(w_svgs, f"{preset_name}_working", cols_pairs=4, theme=theme)
     w_frames = []
     for i, img in enumerate(w_imgs):
         mr = downsample_multires(img, SIZES_ANI)
         if export_web:
-            img.save(os.path.join(PREVIEW_DIR, f"03_working_f{i:02d}.png"))
-            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"03_working_f{i:02d}.png"))
+            img.save(os.path.join(preview_dir, f"03_working_f{i:02d}.png"))
+            mr[48].save(os.path.join(web_dir, f"03_working_f{i:02d}.png"))
         w_frames.append(encode_cur_bytes(mr, make_hotspots(4, 4, SIZES_ANI)))
     write_ani(
         os.path.join(out_dir, "03_working.ani"),
@@ -1015,13 +1083,13 @@ def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web:
 
     # 4. 04_busy.ani (16 frames @ 15 fps)
     b_svgs = [scale_about(svg_04_busy(i, 16), 32, 32, scale) for i in range(16)]
-    b_imgs = render_svg_batch(b_svgs, f"{preset_name}_busy", cols_pairs=4)
+    b_imgs = render_svg_batch(b_svgs, f"{preset_name}_busy", cols_pairs=4, theme=theme)
     b_frames = []
     for i, img in enumerate(b_imgs):
         mr = downsample_multires(img, SIZES_ANI)
         if export_web:
-            img.save(os.path.join(PREVIEW_DIR, f"04_busy_f{i:02d}.png"))
-            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"04_busy_f{i:02d}.png"))
+            img.save(os.path.join(preview_dir, f"04_busy_f{i:02d}.png"))
+            mr[48].save(os.path.join(web_dir, f"04_busy_f{i:02d}.png"))
         b_frames.append(encode_cur_bytes(mr, make_hotspots(32, 32, SIZES_ANI)))
     write_ani(
         os.path.join(out_dir, "04_busy.ani"),
@@ -1034,13 +1102,13 @@ def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web:
 
     # 5. 15_link.ani (10 frames @ 12 fps)
     l_svgs = [scale_about(svg_15_link(i, 10), 16, 4, scale) for i in range(10)]
-    l_imgs = render_svg_batch(l_svgs, f"{preset_name}_link", cols_pairs=5)
+    l_imgs = render_svg_batch(l_svgs, f"{preset_name}_link", cols_pairs=5, theme=theme)
     l_frames = []
     for i, img in enumerate(l_imgs):
         mr = downsample_multires(img, SIZES_ANI)
         if export_web:
-            img.save(os.path.join(PREVIEW_DIR, f"15_link_f{i:02d}.png"))
-            mr[48].save(os.path.join(WEB_CURSORS_DIR, f"15_link_f{i:02d}.png"))
+            img.save(os.path.join(preview_dir, f"15_link_f{i:02d}.png"))
+            mr[48].save(os.path.join(web_dir, f"15_link_f{i:02d}.png"))
         l_frames.append(encode_cur_bytes(mr, make_hotspots(16, 4, SIZES_ANI)))
     write_ani(
         os.path.join(out_dir, "15_link.ani"),
@@ -1053,19 +1121,27 @@ def generate_preset(preset_name: str, scale: float, out_subdir: str, export_web:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Gemini Neko Cursors (multi-res 4K HiDPI)")
+    parser = argparse.ArgumentParser(description="Build Gemini Neko Cursors (multi-res 4K HiDPI, Navy & Pink themes)")
     parser.add_argument(
         "--preset",
-        choices=["standard", "mini", "large", "all"],
+        choices=["standard", "mini", "large", "pink", "pink_mini", "pink_large", "navy_all", "pink_all", "all"],
         default="all",
-        help="Preset size to generate (default: all)",
+        help="Preset size/theme to generate (default: all)",
     )
     args = parser.parse_args()
 
-    targets = ["standard", "mini", "large"] if args.preset == "all" else [args.preset]
+    if args.preset == "all":
+        targets = list(PRESETS.keys())
+    elif args.preset == "navy_all":
+        targets = ["standard", "mini", "large"]
+    elif args.preset == "pink_all":
+        targets = ["pink", "pink_mini", "pink_large"]
+    else:
+        targets = [args.preset]
+
     for p in targets:
-        sc, subdir = PRESETS[p]
-        generate_preset(p, sc, subdir, export_web=(p == "standard"))
+        theme, sc, subdir = PRESETS[p]
+        generate_preset(p, theme, sc, subdir, export_web=(p in ("standard", "pink")))
 
     print("\nALL REQUESTED PRESETS GENERATED SUCCESSFULLY!")
 

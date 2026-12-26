@@ -4,22 +4,30 @@
 
 # ✨ Gemini Neko Cursors
 
-**Starlight Catgirl Windows 11 / 10 Complete 17-State 4K HiDPI Cursor Pack**
+**Starlight Catgirl Windows 11 / 10 Complete 17-State Dual-Theme 4K HiDPI Cursor Pack**
 
-*14 Static `.cur` + 4 Animated `.ani` (Incl. Optional Breathing Arrow) · 32–128px HiDPI*
-
-[![Live Playground](https://img.shields.io/badge/🎮%20Live%20Playground-Try%20Online-ff7eb6?style=flat-square)](https://xxwl12122.github.io/gemini-neko-cursors/)
-![Windows 11](https://img.shields.io/badge/Windows-11%20%2F%2010-0078D4?style=flat-square&logo=windows)
-![4K HiDPI](https://img.shields.io/badge/HiDPI-32~128px%204K-E5B969?style=flat-square)
-![Presets](https://img.shields.io/badge/Size%20Presets-Mini%20%7C%20Standard%20%7C%20Large-C894FF?style=flat-square)
-![CI](https://github.com/xxwl12122/gemini-neko-cursors/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/badge/License-MIT-44CC88?style=flat-square)
-
-**[🚀 Launch Live Playground (try all 18 cursors right in your browser)](https://xxwl12122.github.io/gemini-neko-cursors/)**
+*Starlight Navy & Sakura Pink-White · 108 Verified Files · 32–128px HiDPI*
 
 <br/>
 
-![Gemini Neko Cursors 17-Cursor Overview](docs/preview_sheet.png)
+[![Live Playground](https://img.shields.io/badge/🎮_Live_Playground-Try_Online-ff7eb6?style=for-the-badge)](https://xxwl12122.github.io/gemini-neko-cursors/)&nbsp;&nbsp;[![Download v1.2.0](https://img.shields.io/badge/⬇_Download_v1.2.0_ZIP-7C69EF?style=for-the-badge)](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest)
+
+<br/>
+
+![Windows 11](https://img.shields.io/badge/Windows-11%20%2F%2010-0078D4?style=flat-square&logo=windows)
+![4K HiDPI](https://img.shields.io/badge/HiDPI-32~128px%204K-E5B969?style=flat-square)
+![Themes](https://img.shields.io/badge/Themes-Navy%20%26%20Sakura%20Pink-FF9EC7?style=flat-square)
+![Verified](https://img.shields.io/badge/Verified%20Files-108%20%282%20Themes%20×%203%20Sizes%29-C894FF?style=flat-square)
+![CI](https://github.com/xxwl12122/gemini-neko-cursors/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-44CC88?style=flat-square)
+
+<br/>
+
+### 🌌 Starlight Navy (Default)
+![Starlight Navy 17-Cursor Overview](docs/preview_sheet.png)
+
+### 🌸 Sakura Pink-White (New Theme)
+![Sakura Pink-White 17-Cursor Overview](docs/preview_sheet_pink.png)
 
 </div>
 
@@ -27,15 +35,14 @@
 
 ## 🌟 Highlights
 
-- **🎮 Interactive Live Playground**: Test every cursor directly on [GitHub Pages](https://xxwl12122.github.io/gemini-neko-cursors/) with an interactive code box, glowing doodle canvas, hover buttons, resize cells, and live `.ani` frame cycling.
+- **🎨 Two Hand-Crafted Color Themes**:
+  - **Starlight Navy (`cursors/`)**: Deep indigo navy + champagne gold + iridescent 4-point star + blue-lavender cat ears & tail.
+  - **Sakura Pink-White (`cursors_pink/`)**: Pearl white to sakura pink + rose-champagne gold + crisp plum-rose outline + fluffy pink tail.
+- **🎮 Upgraded Live Playground**: Try every cursor in your browser on [GitHub Pages](https://xxwl12122.github.io/gemini-neko-cursors/) with **Dark/Light background toggle**, **Navy/Pink theme switcher**, **side-by-side 3-size comparison**, **doodle canvas**, and **one-click Copy CSS `cursor` code** on every card.
 - **🖥️ 4K HiDPI Multi-Resolution**: Static `.cur` files embed **`32 / 48 / 64 / 96 / 128px`** uncompressed 32-bit BGRA DIB bitmaps; animated `.ani` files embed **`32 / 48 / 64 / 96px`**.
-- **📏 3 Size Presets Included**: Choose between **Mini (`0.68`, `cursors_mini/`)**, **Standard (`0.78`, `cursors/`, recommended)**, and **Large (`0.95`, `cursors_large/`)**.
-- **✨ Optional Breathing Normal Arrow**: `01_normal_breathe.ani` uses a custom RIFF `rate` chunk—calm and steady at rest, with a gentle starlight shimmer every ~2.8 seconds.
-- **🛡️ Safe Atomic Install & Auto Backup**:
-  - Pre-validates all 17 source files before modifying any registry keys.
-  - Automatically backs up your previous cursor scheme to `%LOCALAPPDATA%\GeminiChanCursors\backup_previous_cursors.json` so restoring won't wipe your custom cursors.
-  - PowerShell scripts are saved with **UTF-8 BOM** for clean Windows PowerShell 5.1 compatibility, and both PowerShell and INF register the unified scheme name **`Gemini Neko Cursors`**.
-- **Full 17-State Windows 11 Set**: Includes Windows 10/11 extended **`Pin` (Location Select)** and **`Person` (Person Select)** cursors. All **54 files** pass automated Windows API verification (`LoadCursorFromFileW` + `GetIconInfo`) in GitHub Actions CI.
+- **📏 3 Size Presets × 2 Themes (108 Verified Files)**: **Mini (`0.68`)**, **Standard (`0.78`, recommended)**, and **Large (`0.95`)** for both palettes—all validated via GitHub Actions CI + native Windows `LoadCursorFromFileW` / `GetIconInfo`.
+- **✨ Optional Breathing Arrow**: `01_normal_breathe.ani` uses a custom RIFF `rate` chunk—calm at rest with a subtle starlight shimmer every ~2.8 seconds.
+- **🛡️ Safe Atomic Install & Auto Backup**: Pre-validates all 17 files before touching the registry, backs up your previous cursor scheme automatically, and supports clean uninstallation via `Restore_Default.bat`.
 
 ---
 
@@ -54,13 +61,7 @@
 
 ## 🎨 Refinement Comparison
 
-Five cursors (**Unavailable, Help Select, Link Select, Busy/Wait, Text Select**) were carefully refined for crisp 32px legibility and character charm:
-
-<div align="center">
-
 ![Before vs After Comparison](docs/comparison_before_after.png)
-
-</div>
 
 ---
 
@@ -68,11 +69,11 @@ Five cursors (**Unavailable, Help Select, Link Select, Busy/Wait, Text Select**)
 
 ### Option 1: Double-Click Installer (Recommended, No Admin Needed)
 
-1. Download and **fully extract** `Gemini-Neko-Cursors-v1.1.2.zip` from [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) (verified via `SHA256SUMS.txt`).
-2. Double-click **`Install.bat`** and pick your preferred size (`Mini` / `Standard` / `Large`) and arrow style (`Static` / `Breathing Animated`).
-3. Changes apply **immediately** via `SystemParametersInfoW`—no reboot required.
+1. Download and **fully extract** `Gemini-Neko-Cursors-v1.2.0.zip` from [**Releases**](https://github.com/xxwl12122/gemini-neko-cursors/releases/latest) (verified via `SHA256SUMS.txt`).
+2. Double-click **`Install.bat`** and choose your **Theme** (`Navy` / `Pink`), **Size** (`Mini` / `Standard` / `Large`), and **Arrow Mode** (`Static` / `Breathing Animated`).
+3. Applies **immediately** via `SystemParametersInfoW`—no reboot required.
 
-> 🔒 **SmartScreen note**: Windows may show a SmartScreen warning the first time you run a downloaded `.bat` file. Click **More info → Run anyway**. Every script is open-source and verifiable via `SHA256SUMS.txt`.
+> 🔒 **SmartScreen note**: Windows may show a SmartScreen warning the first time you run a downloaded `.bat` file. Click **More info → Run anyway**. Scripts are pure ASCII `.bat` + UTF-8 BOM `.ps1`, fully open-source and verifiable via `SHA256SUMS.txt`.
 
 ### Option 2: PowerShell CLI
 
@@ -82,38 +83,32 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 # Interactive wizard
 .\Install_Gemini_Cursors.ps1
 
-# Silent install example (Standard + Breathing Normal Arrow)
-.\Install_Gemini_Cursors.ps1 -Size Standard -AnimatedNormal -NoPrompt
+# Silent install example: Sakura Pink-White + Standard + Breathing Arrow
+.\Install_Gemini_Cursors.ps1 -Theme Pink -Size Standard -AnimatedNormal -NoPrompt
 ```
 
-### Option 3: Classic INF Install
+### Option 3: Classic INF Install (Starlight Navy Standard)
 
-Right-click [`Install.inf`](./Install.inf) → **Install** (admin required to write `C:\Windows\Cursors\GeminiChan`), then select **`Gemini Neko Cursors`** in `Control Panel → Mouse → Pointers`.
+Right-click [`Install.inf`](./Install.inf) → **Install**, then choose **`Gemini Neko Cursors`** in `Control Panel → Mouse → Pointers`.
 
 ### ↩️ Restore Previous Scheme / Clean Uninstall
 
-Double-click **`Restore_Default.bat`**, or run:
+Double-click **`Restore_Default.bat`** (`[1] Restore previous`, `[2] Windows default`, `[3] Clean uninstall`), or run:
 
 ```powershell
-# Restores your backed-up previous scheme if present
-.\Restore_Default_Cursors.ps1
-
-# Force reset to built-in Windows Default cursors
-.\Restore_Default_Cursors.ps1 -ForceWindowsDefault -NoPrompt
-
-# Clean uninstall (restore previous + delete local files & registry scheme)
 .\Restore_Default_Cursors.ps1 -CleanUninstall -NoPrompt
 ```
 
 ---
 
-## 🛠️ Customize & Rebuild
+## 🛠️ Rebuild & Verify
 
 ```powershell
-pip install -r build/requirements.txt   # Also requires Google Chrome for SVG rendering
+pip install -r build/requirements.txt   # Requires Chrome or Edge
 python build/generate_cursors.py --preset all
-python build/verify_cursors.py
-python build/make_gifs.py
+python build/export_size_demos.py
+python build/make_preview.py --theme pink
+python build/verify_cursors.py          # Verifies all 108 files via Windows API
 ```
 
 ---

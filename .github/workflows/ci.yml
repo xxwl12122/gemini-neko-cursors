@@ -75,7 +75,7 @@ jobs:
           }
           if ($failed) { exit 1 }
 
-      - name: Verify all 54 .cur/.ani files via native Windows API
+      - name: Verify all 108 .cur/.ani files via native Windows API
         run: python build/verify_cursors.py
 
       - name: Verify showcase & playground media exist
@@ -84,7 +84,9 @@ jobs:
           import pathlib, sys
           required = [
               "docs/index.html",
+              "docs/social_preview.png",
               "docs/preview_sheet.png",
+              "docs/preview_sheet_pink.png",
               "docs/comparison_before_after.png",
               "docs/demo_normal_breathe.gif",
               "docs/demo_working.gif",
@@ -95,6 +97,17 @@ jobs:
               "docs/web_cursors/03_working_f00.png",
               "docs/web_cursors/04_busy_f00.png",
               "docs/web_cursors/15_link_f00.png",
+              "docs/web_cursors/sizes/01_normal_mini.png",
+              "docs/web_cursors/sizes/01_normal_standard.png",
+              "docs/web_cursors/sizes/01_normal_large.png",
+              "docs/web_cursors_pink/01_normal.png",
+              "docs/web_cursors_pink/01_normal_breathe_f00.png",
+              "docs/web_cursors_pink/03_working_f00.png",
+              "docs/web_cursors_pink/04_busy_f00.png",
+              "docs/web_cursors_pink/15_link_f00.png",
+              "docs/web_cursors_pink/sizes/01_normal_mini.png",
+              "docs/web_cursors_pink/sizes/01_normal_standard.png",
+              "docs/web_cursors_pink/sizes/01_normal_large.png",
           ]
           missing = [r for r in required if not pathlib.Path(r).is_file()]
           if missing:

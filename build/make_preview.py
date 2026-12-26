@@ -1,5 +1,6 @@
 """Generate a rich Gemini-chan cursor showcase preview sheet (dark + light modes + ANI filmstrips)."""
 
+import argparse
 import os
 import shutil
 from PIL import Image, ImageDraw, ImageFont
@@ -50,21 +51,34 @@ def round_rect(draw: ImageDraw.ImageDraw, xy, r: int, fill, outline=None, width:
     draw.rounded_rectangle(xy, radius=r, fill=fill, outline=outline, width=width)
 
 
-def build_preview() -> None:
+def build_preview(theme: str = "navy") -> None:
+    global PREVIEW_DIR, OUT_PNG
+    if theme == "pink":
+        PREVIEW_DIR = os.path.join(ROOT, "build", "frames_preview_pink")
+        OUT_PNG = os.path.join(ROOT, "docs", "preview_sheet_pink.png")
+    else:
+        PREVIEW_DIR = os.path.join(ROOT, "build", "frames_preview")
+        OUT_PNG = os.path.join(ROOT, "docs", "preview_sheet.png")
+
     W = 1520
     H = 1318
-    canvas = Image.new("RGBA", (W, H), (16, 14, 32, 255))
+    canvas = Image.new("RGBA", (W, H), (34, 18, 32, 255) if theme == "pink" else (16, 14, 32, 255))
     draw = ImageDraw.Draw(canvas)
 
     # Subtle gradient header bar
     for y in range(118):
         t = y / 118.0
-        r = int(34 + t * 18)
-        g = int(28 + t * 12)
-        b = int(76 + t * 24)
+        if theme == "pink":
+            r = int(84 + t * 24)
+            g = int(34 + t * 14)
+            b = int(66 + t * 22)
+        else:
+            r = int(34 + t * 18)
+            g = int(28 + t * 12)
+            b = int(76 + t * 24)
         draw.line([(0, y), (W, y)], fill=(r, g, b, 255))
     # Gold bottom accent line on header
-    draw.rectangle([(0, 116), (W, 120)], fill=(230, 188, 110, 255))
+    draw.rectangle([(0, 116), (W, 120)], fill=(247, 194, 162, 255) if theme == "pink" else (230, 188, 110, 255))
 
     f_title = load_font(36, bold=True)
     f_sub = load_font(18, bold=False)
@@ -73,8 +87,18 @@ def build_preview() -> None:
     f_badge = load_font(12, bold=True)
     f_sec = load_font(20, bold=True)
 
-    draw.text((40, 24), "Gemini 娘 · 四角星猫耳 鼠标指针套装（17 全状态）", font=f_title, fill=(255, 246, 224, 255))
-    draw.text((40, 74), "混合流设计  |  14 个多分辨率静态 .cur + 3 个丝滑动态 .ani  |  32 / 48 / 64px（0.78 比例）  |  深浅双主题高对比", font=f_sub, fill=(198, 190, 245, 255))
+    title_str = (
+        "Gemini 娘 · 粉白樱星配色 鼠标指针套装（17 全状态）"
+        if theme == "pink"
+        else "Gemini 娘 · 深蓝星穹配色 鼠标指针套装（17 全状态）"
+    )
+    sub_str = (
+        "Sakura Pink-White  |  14 个静态 .cur + 4 个动态 .ani  |  32–128px 4K 超清  |  深浅双主题高对比"
+        if theme == "pink"
+        else "Starlight Navy  |  14 个静态 .cur + 4 个动态 .ani  |  32–128px 4K 超清  |  深浅双主题高对比"
+    )
+    draw.text((40, 24), title_str, font=f_title, fill=(255, 246, 250, 255))
+    draw.text((40, 74), sub_str, font=f_sub, fill=(245, 206, 228, 255) if theme == "pink" else (198, 190, 245, 255))
 
     # 3x5 Grid of cards
     cols = 5
@@ -133,7 +157,12 @@ def build_preview() -> None:
     draw.text((info_x0 + 26, info_y0 + 22), "Windows 11 全 17 状态完整适配", font=f_sec, fill=(255, 240, 196, 255))
     draw.text((info_x0 + 26, info_y0 + 62), "• 已补齐扩展状态：16_pin.cur（位置选择）/ 17_person.cur（个人选择）", font=f_sub, fill=(224, 218, 255, 255))
     draw.text((info_x0 + 26, info_y0 + 94), "• 绘制比例：0.78（热点精准锚定，贴近 Windows 原生指针手感）", font=f_sub, fill=(205, 198, 245, 255))
-    draw.text((info_x0 + 26, info_y0 + 126), "• 配色：深蓝金边 #24224F + 香槟金 + 虹彩四角星 + 蓝紫猫耳/猫尾", font=f_sub, fill=(205, 198, 245, 255))
+    palette_line = (
+        "• 配色：奶白樱粉 #FFE4F2 + 玫瑰香槟金 + 虹彩四角星 + 粉白猫耳/猫尾"
+        if theme == "pink"
+        else "• 配色：深蓝金边 #24224F + 香槟金 + 虹彩四角星 + 蓝紫猫耳/猫尾"
+    )
+    draw.text((info_x0 + 26, info_y0 + 126), palette_line, font=f_sub, fill=(205, 198, 245, 255))
     draw.text((info_x0 + 26, info_y0 + 158), "• 一键脚本自动写入注册表并广播刷新，即时生效", font=f_sub, fill=(176, 170, 218, 255))
 
     # Bottom section: Animation Filmstrips for the 3 .ani cursors
@@ -171,4 +200,7 @@ def build_preview() -> None:
 
 
 if __name__ == "__main__":
-    build_preview()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--theme", choices=["navy", "pink"], default="navy")
+    args = ap.parse_args()
+    build_preview(args.theme)

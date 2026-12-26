@@ -6,7 +6,14 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRESET_DIRS = ["cursors", "cursors_mini", "cursors_large"]
+PRESET_DIRS = [
+    "cursors",
+    "cursors_mini",
+    "cursors_large",
+    "cursors_pink",
+    "cursors_pink_mini",
+    "cursors_pink_large",
+]
 
 # Expected (filename, hotspot_x_at_32, hotspot_y_at_32, is_ani)
 EXPECTED = [

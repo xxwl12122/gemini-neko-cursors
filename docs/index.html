@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-palette="navy">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemini Neko Cursors — 在线试玩 · Live Playground</title>
+  <title>Gemini Neko Cursors v1.2.0 — 在线试玩 · Live Playground</title>
+  <meta name="description" content="Gemini 娘四角星猫耳 Windows 11/10 全 17 状态 4K 鼠标指针套装：深蓝星穹 + 粉白樱星双配色、三套尺寸、在线试玩与一键复制 CSS。" />
+  <meta property="og:title" content="Gemini Neko Cursors v1.2.0 — Live Playground" />
+  <meta property="og:description" content="Try all 18 Starlight Catgirl cursors (Deep Navy & Sakura Pink-White, 3 size presets) right in your browser!" />
+  <meta property="og:image" content="https://xxwl12122.github.io/gemini-neko-cursors/social_preview.png" />
+  <meta property="og:url" content="https://xxwl12122.github.io/gemini-neko-cursors/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://xxwl12122.github.io/gemini-neko-cursors/social_preview.png" />
   <link rel="icon" type="image/png" href="web_cursors/01_normal.png" />
   <style>
     :root {
@@ -11,29 +19,57 @@
       --bg-grad: radial-gradient(circle at 18% 12%, rgba(138, 124, 255, 0.22), transparent 42%),
                  radial-gradient(circle at 86% 24%, rgba(247, 163, 242, 0.16), transparent 40%),
                  radial-gradient(circle at 50% 92%, rgba(124, 229, 255, 0.12), transparent 45%);
-      --card: rgba(29, 26, 56, 0.86);
+      --card: rgba(29, 26, 56, 0.88);
       --card-inner: #171430;
       --border: rgba(136, 122, 214, 0.34);
-      --border-strong: rgba(229, 185, 105, 0.65);
+      --border-strong: rgba(229, 185, 105, 0.72);
       --text: #f7f4ff;
       --muted: #b8b1de;
       --gold: #f0ca7b;
       --iris: linear-gradient(120deg, #8ce0ff, #a69bff, #f7a3f2);
       --shadow: 0 12px 34px rgba(5, 3, 18, 0.45);
+      --accent-btn: linear-gradient(125deg, #564eb5, #8d5bc7);
+    }
+    html[data-palette="pink"][data-theme="dark"] {
+      --bg: #221221;
+      --bg-grad: radial-gradient(circle at 18% 12%, rgba(255, 164, 214, 0.25), transparent 42%),
+                 radial-gradient(circle at 85% 24%, rgba(176, 220, 255, 0.15), transparent 40%),
+                 radial-gradient(circle at 50% 92%, rgba(255, 198, 228, 0.16), transparent 45%);
+      --card: rgba(52, 26, 48, 0.88);
+      --card-inner: #2a1527;
+      --border: rgba(244, 152, 202, 0.36);
+      --border-strong: rgba(247, 199, 158, 0.82);
+      --text: #fff5fa;
+      --muted: #e6bfd5;
+      --gold: #f7c79e;
+      --iris: linear-gradient(120deg, #ff9ed6, #ffd8ee, #96ebff);
+      --accent-btn: linear-gradient(125deg, #cf5694, #e386a6);
     }
     html[data-theme="light"] {
       --bg: #f5f3fc;
       --bg-grad: radial-gradient(circle at 16% 12%, rgba(140, 224, 255, 0.28), transparent 42%),
                  radial-gradient(circle at 86% 20%, rgba(247, 163, 242, 0.22), transparent 40%),
                  radial-gradient(circle at 52% 95%, rgba(166, 155, 255, 0.18), transparent 44%);
-      --card: rgba(255, 255, 255, 0.90);
+      --card: rgba(255, 255, 255, 0.92);
       --card-inner: #efecfa;
       --border: rgba(110, 96, 188, 0.24);
-      --border-strong: rgba(185, 134, 52, 0.55);
+      --border-strong: rgba(185, 134, 52, 0.6);
       --text: #1c183c;
       --muted: #5a5382;
       --gold: #b87e22;
       --shadow: 0 12px 28px rgba(38, 30, 86, 0.10);
+    }
+    html[data-palette="pink"][data-theme="light"] {
+      --bg: #fff5fa;
+      --bg-grad: radial-gradient(circle at 16% 12%, rgba(255, 184, 222, 0.35), transparent 42%),
+                 radial-gradient(circle at 86% 20%, rgba(168, 228, 255, 0.24), transparent 40%),
+                 radial-gradient(circle at 52% 95%, rgba(255, 210, 232, 0.30), transparent 44%);
+      --card-inner: #fcebf3;
+      --border: rgba(202, 112, 156, 0.28);
+      --border-strong: rgba(186, 98, 122, 0.62);
+      --text: #441a38;
+      --muted: #7c4968;
+      --gold: #b85e6f;
     }
     * { box-sizing: border-box; }
     body {
@@ -45,8 +81,9 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 72px; }
 
     /* Hero */
     header {
@@ -62,55 +99,81 @@
     .hero-left { display: flex; align-items: center; gap: 18px; }
     .hero-logo {
       width: 68px; height: 68px; border-radius: 16px;
-      background: #1a1738; border: 2px solid rgba(240, 202, 123, 0.6);
+      background: var(--card-inner); border: 2px solid var(--border-strong);
       display: grid; place-items: center; flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
     .hero-logo img { width: 52px; height: 52px; }
     h1 { margin: 0; font-size: 26px; letter-spacing: 0.3px; }
     .ver {
-      display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 99px;
+      display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 99px;
       font-size: 12px; font-weight: 700; vertical-align: middle;
-      background: var(--iris); color: #191538;
+      background: var(--iris); color: #1f1433;
     }
     .subtitle { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 11px; font-size: 13px; font-weight: 600;
       border: 1px solid var(--border); background: var(--card-inner); color: var(--text);
       text-decoration: none; transition: transform 0.12s, border-color 0.15s, background 0.15s;
     }
     .btn:hover { transform: translateY(-1px); border-color: var(--border-strong); }
     .btn.primary {
-      background: linear-gradient(125deg, #564eb5, #8d5bc7);
-      border-color: rgba(255, 240, 196, 0.5); color: #ffffff;
+      background: var(--accent-btn);
+      border-color: rgba(255, 240, 196, 0.55); color: #ffffff;
     }
     .btn.active {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(240, 202, 123, 0.22);
+      box-shadow: 0 0 0 2px rgba(240, 202, 123, 0.24);
     }
 
-    /* Section Headings */
-    h2 {
-      margin: 34px 0 14px; font-size: 19px; display: flex; align-items: center; gap: 9px;
-    }
+    h2 { margin: 34px 0 14px; font-size: 19px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
     h2 .hint { font-size: 13px; font-weight: 400; color: var(--muted); }
 
-    /* Interactive Toolbar */
+    /* Mode Toolbar */
     .mode-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      margin-top: 18px; padding: 12px 16px; border-radius: 14px;
+      margin-top: 16px; padding: 12px 16px; border-radius: 14px;
       background: var(--card); border: 1px solid var(--border);
       font-size: 13px; color: var(--muted);
     }
-    .mode-bar strong { color: var(--text); margin-right: 4px; }
+    .mode-bar strong { color: var(--text); }
+    .divider { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
 
-    /* Sandbox Grid */
-    .sandbox {
-      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    /* 3-Size Side-by-Side Comparison */
+    .size-compare {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
     }
+    @media (max-width: 900px) { .size-compare { grid-template-columns: 1fr; } }
+    .size-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .size-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+    }
+    .size-title { font-size: 15px; font-weight: 700; }
+    .size-pill {
+      font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px;
+      background: var(--card-inner); border: 1px solid var(--border-strong); color: var(--gold);
+    }
+    .size-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .size-tile {
+      height: 82px; border-radius: 12px; background: var(--card-inner);
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px;
+      transition: border-color 0.14s, transform 0.14s;
+    }
+    .size-tile:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .size-tile img { width: 48px; height: 48px; pointer-events: none; }
+    .size-tile span { font-size: 11px; color: var(--muted); }
+
+    /* Sandbox */
+    .sandbox { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
     .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; box-shadow: var(--shadow);
@@ -118,12 +181,7 @@
     .panel h3 { margin: 0 0 8px; font-size: 15px; }
     .panel p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
     .span-6 { grid-column: span 6; }
-    .span-4 { grid-column: span 4; }
-    .span-8 { grid-column: span 8; }
-    .span-12 { grid-column: span 12; }
-    @media (max-width: 900px) {
-      .span-6, .span-4, .span-8 { grid-column: span 12; }
-    }
+    @media (max-width: 900px) { .span-6 { grid-column: span 12; } }
 
     textarea.code-box {
       width: 100%; height: 168px; resize: none;
@@ -149,35 +207,31 @@
     .chip {
       padding: 10px 14px; border-radius: 11px; border: 1px solid var(--border);
       background: var(--card-inner); color: var(--text); font-size: 13px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 7px; user-select: none;
+      display: inline-flex; align-items: center; gap: 7px; user-select: none; text-decoration: none;
     }
-    .chip.disabled-chip { opacity: 0.7; border-style: dashed; border-color: #e6396b; color: #ff8fb1; }
+    .chip.disabled-chip { opacity: 0.78; border-style: dashed; border-color: #e6396b; color: #ff8fb1; }
     html[data-theme="light"] .chip.disabled-chip { color: #b81d50; }
     .chip.help-chip { border-color: rgba(240, 202, 123, 0.55); }
     .chip.pin-chip { border-color: rgba(140, 224, 255, 0.5); }
     .chip.person-chip { border-color: rgba(200, 148, 255, 0.55); }
 
-    /* Resize & Move Test Box */
-    .resize-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
+    .resize-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .rz-cell {
       height: 52px; border-radius: 10px; border: 1px dashed var(--border);
       background: var(--card-inner); display: grid; place-items: center;
       font-size: 12px; font-weight: 600; color: var(--muted); user-select: none;
-      transition: border-color 0.12s, color 0.12s;
     }
     .rz-cell:hover { border-color: var(--gold); color: var(--text); }
 
-    /* Full 18-Cursor Gallery */
+    /* Gallery */
     .gallery {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px;
     }
     .cur-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; text-align: center; box-shadow: var(--shadow);
-      transition: transform 0.14s, border-color 0.14s;
-      user-select: none;
+      padding: 13px; text-align: center; box-shadow: var(--shadow);
+      transition: transform 0.14s, border-color 0.14s; user-select: none;
+      display: flex; flex-direction: column;
     }
     .cur-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
     .cur-stage {
@@ -185,7 +239,7 @@
       border: 1px solid var(--border); display: grid; place-items: center; margin-bottom: 10px;
       position: relative;
     }
-    .cur-stage img { width: 52px; height: 52px; image-rendering: auto; pointer-events: none; }
+    .cur-stage img { width: 52px; height: 52px; pointer-events: none; }
     .badge {
       position: absolute; top: 6px; right: 6px;
       padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; color: #fff;
@@ -194,11 +248,30 @@
     .badge.ani { background: #d14b96; }
     .cur-cn { font-size: 14px; font-weight: 700; }
     .cur-en { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .cur-meta { font-size: 10.5px; color: var(--gold); margin-top: 4px; font-family: "Consolas", monospace; }
-
-    footer {
-      margin-top: 42px; text-align: center; font-size: 13px; color: var(--muted);
+    .cur-meta { font-size: 10.5px; color: var(--gold); margin: 3px 0 9px; font-family: "Consolas", monospace; }
+    .copy-btn {
+      margin-top: auto; width: 100%; padding: 6px 8px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card-inner); color: var(--text);
+      font-size: 11.5px; font-weight: 600; transition: all 0.14s;
     }
+    .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .copy-btn.copied {
+      background: rgba(68, 204, 136, 0.18); border-color: #44cc88; color: #6ef0ae;
+    }
+    html[data-theme="light"] .copy-btn.copied { color: #197a49; }
+
+    /* Toast */
+    #toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      background: #1a1638; color: #f6f2ff; border: 1px solid rgba(240, 202, 123, 0.7);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; max-width: 92vw;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 999;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { margin-top: 46px; text-align: center; font-size: 13px; color: var(--muted); }
     footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
@@ -208,27 +281,34 @@
     <header>
       <div class="hero-left">
         <div class="hero-logo">
-          <img src="web_cursors/01_normal.png" alt="Gemini Neko Cursors" />
+          <img id="heroLogo" src="web_cursors/01_normal.png" alt="Gemini Neko Cursors" />
         </div>
         <div>
-          <h1>✨ Gemini Neko Cursors <span class="ver">v1.1.2</span></h1>
-          <p class="subtitle">Gemini 娘四角星猫耳 Windows 11 指针套装 · 不用下载，直接在网页里滑动试玩全 18 枚指针！</p>
+          <h1>✨ Gemini Neko Cursors <span class="ver">v1.2.0</span></h1>
+          <p class="subtitle">深蓝星穹 &amp; 粉白樱星双配色 · 全 17 状态 4K 鼠标指针 · 在线试玩 / 三尺寸对比 / 一键复制 CSS</p>
         </div>
       </div>
       <div class="hero-actions">
-        <button class="btn" id="themeBtn" type="button">🌙 切换浅色/深色</button>
+        <button class="btn" id="themeBtn" type="button">☀️ 切换浅色</button>
         <a class="btn" href="https://github.com/xxwl12122/gemini-neko-cursors" target="_blank" rel="noopener">⭐ GitHub 仓库</a>
-        <a class="btn primary" href="https://github.com/xxwl12122/gemini-neko-cursors/releases/latest" target="_blank" rel="noopener">⬇ 下载最新版</a>
+        <a class="btn primary" href="https://github.com/xxwl12122/gemini-neko-cursors/releases/latest" target="_blank" rel="noopener">⬇ 下载 v1.2.0</a>
       </div>
     </header>
 
     <div class="mode-bar">
-      <strong>全局主指针模式：</strong>
-      <button class="btn active" id="modeStatic" type="button">静态常规 (01_normal.cur)</button>
-      <button class="btn" id="modeBreathe" type="button">✨ 呼吸动态彩蛋 (01_normal_breathe.ani)</button>
-      <button class="btn" id="modeSys" type="button">恢复浏览器默认</button>
-      <span id="statusText" style="margin-left:auto;font-size:12px;">当前：静态主指针</span>
+      <strong>🎨 配色：</strong>
+      <button class="btn active" id="palNavy" type="button">🌌 深蓝星穹</button>
+      <button class="btn" id="palPink" type="button">🌸 粉白樱星</button>
+      <div class="divider"></div>
+      <strong>🖱️ 主指针：</strong>
+      <button class="btn active" id="modeStatic" type="button">静态常规</button>
+      <button class="btn" id="modeBreathe" type="button">✨ 呼吸动态</button>
+      <button class="btn" id="modeSys" type="button">默认</button>
+      <span id="statusText" style="margin-left:auto;font-size:12px;">当前：深蓝星穹 · 静态主指针</span>
     </div>
+
+    <h2>📏 三套尺寸同屏对比 <span class="hint">（悬停任意小格即可感受真实尺寸指针）</span></h2>
+    <div class="size-compare" id="sizeCompare"></div>
 
     <h2>🧪 交互体验区 <span class="hint">（把鼠标移到不同控件上试试手感）</span></h2>
     <div class="sandbox">
@@ -236,10 +316,10 @@
         <h3>📝 文本选择 (<code>06_text.cur</code>) — 纤细棱星不挡标点</h3>
         <p>试着把光标插在括号、分号或引号之间感受一下视野。</p>
         <textarea class="code-box" spellcheck="false" data-cursor="06_text">const gemini = {
-  ears: "periwinkle & pink",
+  themes: ["Starlight Navy", "Sakura Pink-White"],
+  sizes: { mini: 0.68, standard: 0.78, large: 0.95 },
   eyes: ["magenta-pink", "amber-gold"],
   star: "✦ 4-point iridescent",
-  scale: 0.78, // Mini: 0.68 | Large: 0.95
   ready: true
 };</textarea>
       </div>
@@ -281,17 +361,21 @@
       </div>
     </div>
 
-    <h2 id="gallery">🎨 全 18 枚指针图鉴 <span class="hint">（悬停卡片即可预览真实鼠标指针与动画）</span></h2>
+    <h2 id="gallery">🎨 全 18 枚指针图鉴 <span class="hint">（悬停预览真实指针，点击按钮一键复制 CSS <code>cursor</code> 代码）</span></h2>
     <div class="gallery" id="galleryGrid"></div>
 
     <footer>
-      Gemini Neko Cursors v1.1.2 · MIT License · Made with ✦ for Windows 11 / 10<br/>
+      Gemini Neko Cursors v1.2.0 · MIT License · Made with ✦ for Windows 11 / 10<br/>
       <a href="https://github.com/xxwl12122/gemini-neko-cursors" target="_blank" rel="noopener">GitHub Repo</a> ·
       <a href="https://github.com/xxwl12122/gemini-neko-cursors/releases/latest" target="_blank" rel="noopener">Download Releases</a>
     </footer>
   </div>
 
+  <div id="toast" role="status" aria-live="polite"></div>
+
   <script>
+    const PAGES_BASE = "https://xxwl12122.github.io/gemini-neko-cursors/";
+
     // Exact 48px hotspots = round(hx64 * 48 / 64)
     const CURSORS = [
       { id: "01_normal", cn: "常规选择", en: "Normal Select", type: "cur", hx: 3, hy: 3 },
@@ -313,28 +397,114 @@
       { id: "16_pin", cn: "位置选择", en: "Location / Pin", type: "cur", hx: 12, hy: 3 },
       { id: "17_person", cn: "个人选择", en: "Person Select", type: "cur", hx: 12, hy: 3 },
     ];
-
     const byId = Object.fromEntries(CURSORS.map(c => [c.id, c]));
 
-    function frameUrl(c, idx = 0) {
-      if (c.type === "ani") {
-        return `web_cursors/${c.id}_f${String(idx).padStart(2, "0")}.png`;
-      }
-      return `web_cursors/${c.id}.png`;
+    const SIZE_PRESETS = [
+      { key: "mini", name: "迷你 Mini", pill: "0.68x", items: [
+        { stem: "01_normal", label: "常规", hx: 3, hy: 3 },
+        { stem: "04_busy", label: "加载", hx: 24, hy: 24 },
+        { stem: "15_link", label: "链接", hx: 12, hy: 3 },
+      ]},
+      { key: "standard", name: "标准 Standard", pill: "0.78x · 推荐", items: [
+        { stem: "01_normal", label: "常规", hx: 3, hy: 3 },
+        { stem: "04_busy", label: "加载", hx: 24, hy: 24 },
+        { stem: "15_link", label: "链接", hx: 12, hy: 3 },
+      ]},
+      { key: "large", name: "萌系大号 Large", pill: "0.95x", items: [
+        { stem: "01_normal", label: "常规", hx: 3, hy: 3 },
+        { stem: "04_busy", label: "加载", hx: 24, hy: 24 },
+        { stem: "15_link", label: "链接", hx: 12, hy: 3 },
+      ]},
+    ];
+
+    let currentPalette = "navy"; // "navy" | "pink"
+    let globalMode = "static";   // "static" | "breathe" | "sys"
+    let hoveredCursorId = null;
+    const aniState = {};
+    const cardImgs = {};
+
+    function dirFor(pal = currentPalette) {
+      return pal === "pink" ? "web_cursors_pink" : "web_cursors";
+    }
+    function frameUrl(c, idx = 0, pal = currentPalette) {
+      const dir = dirFor(pal);
+      return c.type === "ani"
+        ? `${dir}/${c.id}_f${String(idx).padStart(2, "0")}.png`
+        : `${dir}/${c.id}.png`;
     }
 
-    // Preload all cursor frames so hover switching is instantaneous
-    CURSORS.forEach(c => {
-      const count = c.type === "ani" ? c.frames : 1;
-      for (let i = 0; i < count; i++) {
-        const img = new Image();
-        img.src = frameUrl(c, i);
-      }
-    });
+    function preloadPalette(pal) {
+      CURSORS.forEach(c => {
+        const count = c.type === "ani" ? c.frames : 1;
+        for (let i = 0; i < count; i++) {
+          const img = new Image();
+          img.src = frameUrl(c, i, pal);
+        }
+      });
+    }
+    preloadPalette("navy");
+    preloadPalette("pink");
 
-    // Build gallery cards
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    async function copyCssSnippet(c, btn) {
+      const file = c.type === "ani" ? `${dirFor()}/${c.id}_f00.png` : `${dirFor()}/${c.id}.png`;
+      const css = `cursor: url("${PAGES_BASE}${file}") ${c.hx} ${c.hy}, auto;`;
+      try {
+        await navigator.clipboard.writeText(css);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = css;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.textContent = "✓ 已复制 CSS";
+      btn.classList.add("copied");
+      showToast(`已复制：${css}`);
+      setTimeout(() => {
+        btn.textContent = "📋 复制 CSS";
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    // Build 3-size comparison section
+    const sizeCompareEl = document.getElementById("sizeCompare");
+    function renderSizeCompare() {
+      sizeCompareEl.innerHTML = "";
+      SIZE_PRESETS.forEach(sp => {
+        const card = document.createElement("div");
+        card.className = "size-card";
+        const tilesHtml = sp.items.map(it => {
+          const src = `${dirFor()}/sizes/${it.stem}_${sp.key}.png`;
+          return `<div class="size-tile" style="cursor:url('${src}') ${it.hx} ${it.hy}, auto">
+            <img src="${src}" alt="${sp.name} ${it.label}" />
+            <span>${it.label}</span>
+          </div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="size-head">
+            <span class="size-title">${sp.name}</span>
+            <span class="size-pill">${sp.pill}</span>
+          </div>
+          <div class="size-row">${tilesHtml}</div>
+        `;
+        sizeCompareEl.appendChild(card);
+      });
+    }
+    renderSizeCompare();
+
+    // Build 18-cursor gallery cards
     const grid = document.getElementById("galleryGrid");
-    const cardImgs = {};
     CURSORS.forEach(c => {
       const card = document.createElement("div");
       card.className = "cur-card";
@@ -347,19 +517,42 @@
         <div class="cur-cn">${c.cn}</div>
         <div class="cur-en">${c.en}</div>
         <div class="cur-meta">${c.id}.${c.type}</div>
+        <button type="button" class="copy-btn">📋 复制 CSS</button>
       `;
       cardImgs[c.id] = card.querySelector("img");
+      const btn = card.querySelector(".copy-btn");
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        copyCssSnippet(c, btn);
+      });
       grid.appendChild(card);
     });
-
-    // Animation engine for live preview thumbnails & active hovered cursor
-    const aniState = {};
-    let globalMode = "static"; // "static" | "breathe" | "sys"
-    let hoveredCursorId = null;
 
     function applyCursor(el, c, idx = 0) {
       if (!c) { el.style.cursor = ""; return; }
       el.style.cursor = `url("${frameUrl(c, idx)}") ${c.hx} ${c.hy}, auto`;
+    }
+
+    function updateStatus() {
+      const pName = currentPalette === "pink" ? "粉白樱星" : "深蓝星穹";
+      const mName = globalMode === "sys" ? "浏览器默认" : (globalMode === "breathe" ? "呼吸动态主指针" : "静态主指针");
+      document.getElementById("statusText").textContent = `当前：${pName} · ${mName}`;
+    }
+
+    function updateAllVisuals() {
+      document.documentElement.setAttribute("data-palette", currentPalette);
+      document.getElementById("heroLogo").src = `${dirFor()}/01_normal.png`;
+      CURSORS.forEach(c => {
+        const idx = aniState[c.id] ? aniState[c.id].idx : 0;
+        if (cardImgs[c.id]) cardImgs[c.id].src = frameUrl(c, idx);
+      });
+      document.querySelectorAll("[data-cursor]").forEach(el => {
+        const c = byId[el.dataset.cursor];
+        if (c) applyCursor(el, c, aniState[c.id] ? aniState[c.id].idx : 0);
+      });
+      renderSizeCompare();
+      updateGlobalCursor();
+      updateStatus();
     }
 
     function updateGlobalCursor() {
@@ -367,28 +560,24 @@
         document.body.style.cursor = "";
       } else if (globalMode === "static") {
         applyCursor(document.body, byId["01_normal"], 0);
-      } else if (globalMode === "breathe") {
+      } else {
         const st = aniState["01_normal_breathe"];
         applyCursor(document.body, byId["01_normal_breathe"], st ? st.idx : 0);
       }
     }
 
-    // Start independent animation loops for each .ani cursor
+    // Independent animation loops
     CURSORS.filter(c => c.type === "ani").forEach(c => {
       aniState[c.id] = { idx: 0 };
       const tick = () => {
         const st = aniState[c.id];
-        const img = cardImgs[c.id];
-        if (img) img.src = frameUrl(c, st.idx);
-
-        // Update hovered elements using this animated cursor
+        if (cardImgs[c.id]) cardImgs[c.id].src = frameUrl(c, st.idx);
         if (hoveredCursorId === c.id) {
           document.querySelectorAll(`[data-cursor="${c.id}"]:hover`).forEach(el => applyCursor(el, c, st.idx));
         }
         if (c.id === "01_normal_breathe" && globalMode === "breathe") {
           applyCursor(document.body, c, st.idx);
         }
-
         const wait = c.rates ? c.rates[st.idx] : c.interval;
         st.idx = (st.idx + 1) % c.frames;
         setTimeout(tick, wait);
@@ -396,7 +585,6 @@
       tick();
     });
 
-    // Bind static/animated cursors to all [data-cursor] elements
     document.querySelectorAll("[data-cursor]").forEach(el => {
       const id = el.dataset.cursor;
       const c = byId[id];
@@ -406,43 +594,57 @@
       el.addEventListener("mouseleave", () => { if (hoveredCursorId === id) hoveredCursorId = null; });
     });
 
-    // Global mode buttons
+    // Palette switcher
+    const palNavy = document.getElementById("palNavy");
+    const palPink = document.getElementById("palPink");
+    palNavy.addEventListener("click", () => {
+      currentPalette = "navy";
+      palNavy.classList.add("active");
+      palPink.classList.remove("active");
+      updateAllVisuals();
+    });
+    palPink.addEventListener("click", () => {
+      currentPalette = "pink";
+      palPink.classList.add("active");
+      palNavy.classList.remove("active");
+      updateAllVisuals();
+    });
+
+    // Global arrow mode switcher
     const modeStatic = document.getElementById("modeStatic");
     const modeBreathe = document.getElementById("modeBreathe");
     const modeSys = document.getElementById("modeSys");
-    const statusText = document.getElementById("statusText");
-    function setMode(m, label) {
+    function setMode(m) {
       globalMode = m;
       [modeStatic, modeBreathe, modeSys].forEach(b => b.classList.remove("active"));
       if (m === "static") modeStatic.classList.add("active");
       if (m === "breathe") modeBreathe.classList.add("active");
       if (m === "sys") modeSys.classList.add("active");
-      statusText.textContent = label;
       updateGlobalCursor();
+      updateStatus();
     }
-    modeStatic.addEventListener("click", () => setMode("static", "当前：静态主指针"));
-    modeBreathe.addEventListener("click", () => setMode("breathe", "当前：四角星呼吸动态主指针（静停后轻闪）"));
-    modeSys.addEventListener("click", () => setMode("sys", "当前：浏览器默认指针"));
+    modeStatic.addEventListener("click", () => setMode("static"));
+    modeBreathe.addEventListener("click", () => setMode("breathe"));
+    modeSys.addEventListener("click", () => setMode("sys"));
     updateGlobalCursor();
 
-    // Theme toggle
-    document.getElementById("themeBtn").addEventListener("click", () => {
+    // Dark / Light toggle
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️ 切换浅色" : "🌙 切换深色";
     });
 
-    // Interactive Doodle Canvas for 07_handwriting
+    // Doodle Canvas for 07_handwriting
     const canvas = document.getElementById("doodle");
     const ctx = canvas.getContext("2d");
     let drawing = false;
     let hue = 195;
     function getPos(e) {
       const r = canvas.getBoundingClientRect();
-      return {
-        x: (e.clientX - r.left) * (canvas.width / r.width),
-        y: (e.clientY - r.top) * (canvas.height / r.height),
-      };
+      return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
     }
     canvas.addEventListener("pointerdown", e => {
       drawing = true;
@@ -454,8 +656,9 @@
     canvas.addEventListener("pointermove", e => {
       if (!drawing) return;
       const p = getPos(e);
-      hue = (hue + 2.2) % 360;
-      ctx.strokeStyle = `hsl(${190 + Math.sin(hue * Math.PI / 180) * 65 + 45}, 92%, 75%)`;
+      hue = (hue + 2.5) % 360;
+      const baseHue = currentPalette === "pink" ? 330 : 225;
+      ctx.strokeStyle = `hsl(${baseHue + Math.sin(hue * Math.PI / 180) * 55}, 92%, 75%)`;
       ctx.lineWidth = 3.2;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";

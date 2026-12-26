@@ -1,8 +1,10 @@
 ﻿# Gemini Neko Cursors 一键安装脚本 (Windows 11 / 10)
 # 支持交互式选择，也支持命令行参数：
-#   .\Install_Gemini_Cursors.ps1 -Size Mini|Standard|Large [-AnimatedNormal] [-NoPrompt]
+#   .\Install_Gemini_Cursors.ps1 -Theme Navy|Pink -Size Mini|Standard|Large [-AnimatedNormal] [-NoPrompt]
 
 param(
+    [ValidateSet("Navy", "Pink")]
+    [string]$Theme,
     [ValidateSet("Mini", "Standard", "Large")]
     [string]$Size,
     [switch]$AnimatedNormal,
@@ -12,10 +14,21 @@ param(
 $ErrorActionPreference = "Stop"
 
 # 如果未传入参数且未禁止交互，显示中文选择菜单
-if (-not $Size -and -not $NoPrompt) {
+if (-not $Theme -and -not $Size -and -not $NoPrompt) {
     Write-Host ""
-    Write-Host "=== Gemini Neko Cursors v1.1.2 安装向导 ===" -ForegroundColor Cyan
-    Write-Host "请选择指针尺寸预设：" -ForegroundColor Yellow
+    Write-Host "=== Gemini Neko Cursors v1.2.0 安装向导 ===" -ForegroundColor Cyan
+
+    Write-Host "第一步：请选择配色主题：" -ForegroundColor Yellow
+    Write-Host "  [1] 深蓝星穹 Navy（经典蓝金猫耳，推荐）"
+    Write-Host "  [2] 粉白樱星 Pink（甜美粉白樱花金）"
+    $thChoice = Read-Host "输入数字 (默认 1)"
+    switch ($thChoice) {
+        "2" { $Theme = "Pink" }
+        default { $Theme = "Navy" }
+    }
+
+    Write-Host ""
+    Write-Host "第二步：请选择指针尺寸预设：" -ForegroundColor Yellow
     Write-Host "  [1] 迷你 (Mini / 0.68 比例，精致小巧)"
     Write-Host "  [2] 标准 (Standard / 0.78 比例，推荐，贴近原生)"
     Write-Host "  [3] 萌系大号 (Large / 0.95 比例，角色细节更醒目)"
@@ -27,7 +40,7 @@ if (-not $Size -and -not $NoPrompt) {
     }
 
     Write-Host ""
-    Write-Host "请选择常规主指针样式：" -ForegroundColor Yellow
+    Write-Host "第三步：请选择常规主指针样式：" -ForegroundColor Yellow
     Write-Host "  [1] 动静结合（推荐：主指针静态省资源，加载/后台/链接为动态）"
     Write-Host "  [2] 全动态彩蛋版（主指针每 2.8 秒四角星轻轻流光呼吸）"
     $aniChoice = Read-Host "输入数字 (默认 1)"
@@ -37,19 +50,20 @@ if (-not $Size -and -not $NoPrompt) {
     Write-Host ""
 }
 
+if (-not $Theme) { $Theme = "Navy" }
 if (-not $Size) { $Size = "Standard" }
 
 $FolderMap = @{
-    "Mini"     = "cursors_mini"
-    "Standard" = "cursors"
-    "Large"    = "cursors_large"
+    "Navy_Mini"     = "cursors_mini"
+    "Navy_Standard" = "cursors"
+    "Navy_Large"    = "cursors_large"
+    "Pink_Mini"     = "cursors_pink_mini"
+    "Pink_Standard" = "cursors_pink"
+    "Pink_Large"    = "cursors_pink_large"
 }
 
-$SourceDir = Join-Path $PSScriptRoot $FolderMap[$Size]
-if (-not (Test-Path $SourceDir)) {
-    # 兼容仅含 cursors 目录的情况
-    $SourceDir = Join-Path $PSScriptRoot "cursors"
-}
+$MapKey = "${Theme}_${Size}"
+$SourceDir = Join-Path $PSScriptRoot $FolderMap[$MapKey]
 if (-not (Test-Path $SourceDir)) {
     throw "找不到指针目录：$SourceDir`n提示：请先将压缩包完整解压到普通文件夹后再双击 Install.bat！"
 }
@@ -93,7 +107,7 @@ if ($MissingSource.Count -gt 0) {
     throw "源目录缺少以下指针文件，已取消安装（未修改系统注册表）：`n  - $list"
 }
 
-Write-Host "正在安装 [$Size] 预设，复制指针文件到：$InstallDir" -ForegroundColor Cyan
+Write-Host "正在安装 [$Theme / $Size] 预设，复制指针文件到：$InstallDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 Copy-Item -Path (Join-Path $SourceDir "*") -Destination $InstallDir -Force
 
@@ -177,7 +191,7 @@ public static class CursorRefresher {
 $ok = [CursorRefresher]::SystemParametersInfoW(0x0057, 0, [IntPtr]::Zero, 2)
 $modeText = if ($AnimatedNormal) { "全动态呼吸主指针" } else { "动静结合（静态主指针）" }
 if ($ok) {
-    Write-Host "安装完成！已切换为「$SchemeName」[$Size / $modeText]，现在即可体验。" -ForegroundColor Green
+    Write-Host "安装完成！已切换为「$SchemeName」[$Theme / $Size / $modeText]，现在即可体验。" -ForegroundColor Green
 } else {
     Write-Warning "注册表已更新，但即时刷新返回 false。可注销重新登录或在「鼠标设置」中点击应用。"
 }
